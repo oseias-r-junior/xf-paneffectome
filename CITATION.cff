@@ -10,7 +10,7 @@ type: software
 authors:
   - family-names: "Feitosa-Junior"
     given-names: "Oseias R."
-    orcid: "https://orcid.org/0000-0000-0000-0000"   # <- replace with your real ORCID
+    orcid: "https://orcid.org/0000-0003-3934-4065"
 repository-code: "https://github.com/oseias-r-junior/xf-paneffectome"
 license: MIT
 keywords:
