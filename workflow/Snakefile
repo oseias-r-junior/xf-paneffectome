@@ -1,0 +1,377 @@
+# =================================================================================================
+# Xylella fastidiosa PanEffectome — Figure 1 pipeline, as a traceable Snakemake workflow.
+#
+# WHY THIS EXISTS
+# ---------------
+# The hand-run sbatch scripts in scripts/fig1_pangenome/ still work and are still the documented
+# path in docs/METHODS.md §1. This Snakefile is an OPT-IN alternative that adds three things they can't:
+#
+#   1. Provenance. Every output declares the exact inputs and command that produced it. When a
+#      reviewer asks "which alignment produced this tree?", the DAG answers it, not your memory.
+#   2. Correct incremental re-runs. Touch one genome and only its branch re-runs. This matters
+#      because you WILL run this pipeline at least twice (primary 103, then the ~570-genome
+#      robustness set in docs/METHODS.md §1.6), and probably more often than that while tuning masking.
+#   3. Resumability. A job dies at hour 9 of Roary and `snakemake` picks up where it stopped
+#      instead of you reconstructing which steps had finished.
+#
+# WHAT IT DOES *NOT* DO — read this before trusting it
+# -----------------------------------------------------
+# Snakemake guarantees that outputs were produced from the declared inputs by the declared
+# commands. It does NOT verify that the result is scientifically correct. It would have happily
+# propagated the Tajima's D bug (wrong formula + an Excel decimal-separator export) through a
+# hundred clean re-runs. Reproducibility and validity are different properties.
+#
+# The "prova real" you're after is the `assert`-style checks — like the 346-singleton assertion in
+# scripts/figS1_structural_clusters/01_plot_network.py, or rule `check_core_genome` below. Those
+# are what catch a wrong answer. Snakemake just makes sure you catch it *consistently*.
+#
+# USAGE
+# -----
+#   export MAMBA_ROOT_PREFIX=${MAMBA_ROOT_PREFIX}
+#   micromamba activate xf_snake     # built by scripts/setup_cluster_envs.sh
+#   cd workflow
+#   snakemake -n                      # DRY RUN — always do this first, read the whole plan
+#   snakemake --dag | dot -Tsvg > dag.svg    # picture of the dependency graph (for the paper!)
+#   snakemake --profile profiles/slurm       # real run, submitting each rule to Slurm
+#
+# Snakemake 8.x moved cluster support into executor plugins; profiles/slurm/config.yaml assumes
+# snakemake-executor-plugin-slurm. Check `snakemake --version` and the current plugin docs before
+# the first real run — this part of Snakemake has changed between major versions and will again.
+# =================================================================================================
+
+import os
+
+configfile: "config.yaml"
+
+workdir: config["workdir"]
+
+# Absolute path back to the repo, since workdir: above moves us into scratch.
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(workflow.snakefile)))
+SCRIPTS = os.path.join(REPO, "scripts", "fig1_pangenome")
+
+CFML = config["clonalframeml"]["prefix"]
+
+# Per-tool environments (see scripts/setup_cluster_envs.sh). Snakemake itself runs from xf_snake, which
+# also supplies the plain `python` used by the script rules.
+def mm(env):
+    return f"MAMBA_ROOT_PREFIX={config['mamba_root_prefix']} micromamba run -n {config['envs'][env]} "
+
+# IQ-TREE executable name differs by major version (iqtree2 for 2.x, iqtree3 for 3.x). Set it in
+# config.yaml (iqtree_bin) after checking `ls $CONDA_PREFIX/bin | grep -i iqtree` inside xf_cfml.
+# -T / --threads-max are the thread flags accepted by both 2.x and 3.x (-nt is the old spelling).
+IQTREE = config.get("iqtree_bin", "iqtree2")
+
+# Roary runs from a container (its conda recipe no longer resolves — see scripts/setup_cluster_envs.sh).
+# `apptainer_bind` must name a filesystem that contains workdir, otherwise the container cannot see
+# the input files. Adjust or drop the `module load` to match your cluster.
+APPTAINER = (
+    "module load apptainer 2>/dev/null; "
+    f"apptainer exec --bind {config['apptainer_bind']} --env LC_ALL=C --env LANG=C "
+)
+
+# The genome list is the single source of truth for which samples exist. If this file is wrong,
+# everything downstream is wrong — which is the point: there is now exactly ONE place to be wrong.
+with open(os.path.join(REPO, "data", "primary_genome_accessions.txt")) as fh:
+    GENOMES = [line.strip() for line in fh if line.strip()]
+
+assert len(GENOMES) == config["expected_nseq"], (
+    f"{len(GENOMES)} accessions in primary_genome_accessions.txt but expected_nseq="
+    f"{config['expected_nseq']} in config.yaml. These must agree — the core-genome definition "
+    f"depends on it. (Reminder: 103 = Xylella primary set; 113 = the unrelated Xtt project.)"
+)
+
+
+# -------------------------------------------------------------------------------------------------
+# Target
+# -------------------------------------------------------------------------------------------------
+rule all:
+    input:
+        "trees/core_full_masked.treefile",
+        "trees/core_conservative_masked.treefile",
+        "qc/core_genome_check.txt",
+        "cfml/data_driven_thresholds.xlsx",
+
+
+# -------------------------------------------------------------------------------------------------
+# 1. Genomes
+# -------------------------------------------------------------------------------------------------
+rule download_genomes:
+    """One NCBI download for the whole primary set; splits into primary/ and extra/."""
+    output:
+        expand("genomes/primary/{acc}.fna", acc=GENOMES),
+    params:
+        script=os.path.join(SCRIPTS, "01_download_genomes.sh"),
+    shell:
+        "bash {params.script} genomes"
+
+
+rule prodigal_training:
+    """Trusted reference training file — this is what fixes Prokka's gene-call fragmentation."""
+    input:
+        f"genomes/primary/{config['reference_accession']}.fna",
+    output:
+        "annotation/temecula1.trn",
+    shell:
+        mm("prokka") + "prodigal -i {input} -t {output} -p single"
+
+
+USE_REFS = config.get("use_reference_proteins", False)
+REF_PROTEINS = "annotation/reference_proteins.gbk"
+
+
+rule reference_proteins:
+    """Trusted annotated proteins (Temecula1 + 9a5c) for Prokka --proteins. Downloads the NCBI GenBank
+    records and concatenates them. Re-annotates nothing; it only supplies product names."""
+    output:
+        REF_PROTEINS,
+    params:
+        accs=" ".join(config.get("reference_protein_accessions", [])),
+    shell:
+        "rm -rf annotation/refs_tmp && mkdir -p annotation/refs_tmp && cd annotation/refs_tmp && "
+        "datasets download genome accession {params.accs} --include gbff --filename refs.zip && "
+        "unzip -q -o refs.zip && cd ../.. && "
+        "cat annotation/refs_tmp/ncbi_dataset/data/*/genomic.gbff > {output} && "
+        "test -s {output}"
+
+
+rule prokka:
+    """One job per genome. With --executor slurm this becomes 103 independent Slurm jobs,
+    automatically — no hand-maintained --array bound that can silently drift from the genome count."""
+    input:
+        fna="genomes/primary/{acc}.fna",
+        trn="annotation/temecula1.trn",
+        refs=[REF_PROTEINS] if USE_REFS else [],
+    output:
+        gff="annotation/prokka/{acc}/{acc}.gff",
+    threads: 4
+    resources:
+        mem_mb=8000,
+        runtime=120,
+    params:
+        proteins="--proteins " + REF_PROTEINS if USE_REFS else "",
+    shell:
+        mm("prokka") + "prokka --kingdom Bacteria --genus Xylella --species fastidiosa "
+        "--locustag {wildcards.acc} --prefix {wildcards.acc} "
+        "--prodigaltf {input.trn} {params.proteins} --outdir annotation/prokka/{wildcards.acc} "
+        "--cpus {threads} --force {input.fna}"
+
+
+# -------------------------------------------------------------------------------------------------
+# 2. Pangenome
+# -------------------------------------------------------------------------------------------------
+rule roary:
+    """Heaviest step. Flags match the original manuscript methodology (-i 80 -cd 100 -e -n -z -s -ap)
+    so the new run stays comparable to the published 421-candidate result."""
+    input:
+        expand("annotation/prokka/{acc}/{acc}.gff", acc=GENOMES),
+    output:
+        presence="roary_out/gene_presence_absence.csv",
+        aln=directory("roary_out/pan_genome_sequences"),
+        # Declared because `rule starting_tree` consumes it. Roary writes this concatenated core
+        # alignment only because of the -e flag; if it is not declared here, Snakemake cannot
+        # connect the two rules and reports it as a missing input with no producing rule.
+        core_aln="roary_out/core_gene_alignment.aln",
+    threads: 16
+    resources:
+        mem_mb=64000,
+        runtime=720,
+    params:
+        ident=config["roary"]["identity"],
+        cd=config["roary"]["core_definition"],
+        extra=config["roary"]["extra_flags"],
+        sif=config["roary_sif"],
+    shell:
+        "rm -rf roary_out && " + APPTAINER + "{params.sif} "
+        "roary {params.extra} -p {threads} -i {params.ident} -cd {params.cd} "
+        "-f roary_out {input}"
+
+
+rule check_core_genome:
+    """The 'prova real'. Snakemake will not catch a scientifically wrong result on its own, so we
+    assert the things we actually believe and fail loudly when they stop being true."""
+    input:
+        presence="roary_out/gene_presence_absence.csv",
+        aln="roary_out/pan_genome_sequences",
+    output:
+        "qc/core_genome_check.txt",
+    params:
+        n=config["expected_nseq"],
+    run:
+        import glob, csv, sys
+
+        problems = []
+
+        # (a) Roary must have seen exactly the genomes we think we gave it.
+        with open(input.presence, newline="") as fh:
+            header = next(csv.reader(fh))
+        n_strains = len(header) - 14  # Roary writes 14 metadata columns before strain columns
+        if n_strains != params.n:
+            problems.append(f"Roary matrix has {n_strains} strain columns, expected {params.n}")
+
+        # (b) There must be a non-trivial core genome. A near-zero core usually means a
+        #     contaminated/misassembled genome slipped into the set, not real biology.
+        alns = glob.glob(f"{input.aln}/*.fa.aln")
+        core = 0
+        for f in alns:
+            with open(f) as fh:
+                if sum(1 for line in fh if line.startswith(">")) == params.n:
+                    core += 1
+        if core < 500:
+            problems.append(
+                f"Only {core} genes present in all {params.n} genomes. Expected a core genome in "
+                f"the ~1000-2000 range for X. fastidiosa; a tiny core usually means one bad genome."
+            )
+
+        with open(output[0], "w") as out:
+            out.write(f"genomes_in_roary_matrix\t{n_strains}\n")
+            out.write(f"expected\t{params.n}\n")
+            out.write(f"gene_families_total\t{len(alns)}\n")
+            out.write(f"core_genes_in_all_{params.n}\t{core}\n")
+            out.write("status\t" + ("FAIL" if problems else "PASS") + "\n")
+            for p in problems:
+                out.write(f"problem\t{p}\n")
+
+        if problems:
+            sys.exit("Core-genome sanity check FAILED:\n  " + "\n  ".join(problems))
+
+
+# -------------------------------------------------------------------------------------------------
+# 3. Recombination
+# -------------------------------------------------------------------------------------------------
+rule build_core_xmfa:
+    input:
+        presence="roary_out/gene_presence_absence.csv",
+        aln="roary_out/pan_genome_sequences",
+        check="qc/core_genome_check.txt",   # refuse to proceed past a failed sanity check
+    output:
+        "xmfa/core_genes_corrected.xmfa",
+    params:
+        script=os.path.join(SCRIPTS, "04a_build_core_xmfa.py"),
+        n=config["expected_nseq"],
+    shell:
+        "python {params.script} --panseq-dir {input.aln} "
+        "--presence-absence {input.presence} --output-xmfa {output} --expected-nseq {params.n}"
+
+
+rule starting_tree:
+    """ClonalFrameML needs a starting topology; build it from the unmasked core alignment.
+
+    Input is Roary's concatenated core_gene_alignment.aln (one sequence per strain, written because
+    Roary runs with -e). It must NOT be the XMFA: XMFA has '=' block separators and repeats every
+    strain name once per gene, which IQ-TREE rejects. The `check` input only enforces ordering
+    (never start from a Roary run that failed the sanity check)."""
+    input:
+        aln="roary_out/core_gene_alignment.aln",
+        check="qc/core_genome_check.txt",
+    output:
+        "xmfa/starting_tree.nwk",
+    threads: 8
+    shell:
+        # Quick ML tree, no bootstrap — it is only a starting point for CFML, not a result.
+        "mkdir -p xmfa && " + mm("cfml") + IQTREE + " -s {input.aln} -m GTR+G -T {threads} "
+        "--prefix xmfa/starting -redo && "
+        "cp xmfa/starting.treefile {output}"
+
+
+rule clonalframeml:
+    """ONE invocation, ONE prefix. The old scripts disagreed about whether the prefix was
+    'cfml_output' or 'cfml_xmfa', which is exactly the class of error this makes impossible."""
+    input:
+        tree="xmfa/starting_tree.nwk",
+        xmfa="xmfa/core_genes_corrected.xmfa",
+    output:
+        seq=f"cfml/{CFML}.ML_sequence.fasta",
+        status=f"cfml/{CFML}.importation_status.txt",
+    params:
+        prefix=f"cfml/{CFML}",
+        emsim=config["clonalframeml"]["emsim"],
+    resources:
+        mem_mb=32000,
+        runtime=720,
+    shell:
+        "mkdir -p cfml && " + mm("cfml") + "ClonalFrameML {input.tree} {input.xmfa} {params.prefix} "
+        "-xmfa_file true -emsim {params.emsim}"
+
+
+rule recombination_distribution:
+    """Inspect event-size distribution BEFORE committing to a masking stringency."""
+    input:
+        f"cfml/{CFML}.importation_status.txt",
+    output:
+        "cfml/data_driven_thresholds.xlsx",
+    params:
+        script=os.path.join(SCRIPTS, "06a_distribution_analyzer.py"),
+    shell:
+        "python {params.script} --recomb {input} --output {output}"
+
+
+rule mask_full:
+    input:
+        seq=f"cfml/{CFML}.ML_sequence.fasta",
+        status=f"cfml/{CFML}.importation_status.txt",
+    output:
+        "masked/core_full_masked.aln",
+    params:
+        script=os.path.join(SCRIPTS, "06b_mask_full.py"),
+    shell:
+        "python {params.script} --alignment {input.seq} --recomb {input.status} --output {output}"
+
+
+rule mask_conservative:
+    input:
+        seq=f"cfml/{CFML}.ML_sequence.fasta",
+        status=f"cfml/{CFML}.importation_status.txt",
+    output:
+        "masked/core_conservative_masked.aln",
+    params:
+        script=os.path.join(SCRIPTS, "06c_mask_conservative.py"),
+        minlen=config["masking"]["min_recomb_length"],
+        mincount=config["masking"]["min_event_count"],
+    shell:
+        "python {params.script} --alignment {input.seq} --recomb {input.status} "
+        "--output {output} --min-recomb-length {params.minlen} "
+        "--min-event-count {params.mincount}"
+
+
+# -------------------------------------------------------------------------------------------------
+# 4. Trees — both masking regimes, so they can be compared rather than chosen blind
+# -------------------------------------------------------------------------------------------------
+rule iqtree:
+    input:
+        "masked/{regime}.aln",
+    output:
+        "trees/{regime}.treefile",
+    threads: 16
+    resources:
+        mem_mb=32000,
+        runtime=720,
+    params:
+        model=config["iqtree"]["model"],
+        bb=config["iqtree"]["bootstrap"],
+    shell:
+        mm("cfml") + IQTREE + " -s {input} -m {params.model} -bb {params.bb} -T AUTO --threads-max {threads} "
+        "--prefix trees/{wildcards.regime}"
+
+
+# -------------------------------------------------------------------------------------------------
+# 5. WoLF PSORT — LOCAL, not the web server (docs/METHODS.md §1.9)
+# -------------------------------------------------------------------------------------------------
+rule wolfpsort:
+    """Runs the standalone WoLF PSORT. No web form, no browser, no mouse simulation.
+
+    Two practical notes:
+      - The distributed binaries are x86_64/i386, so this runs on the cluster but NOT on the ARM64
+        laptop — same constraint as Prokka/Roary.
+      - WoLF PSORT expects to be run from its own install directory, hence the `cd`. That quirk is
+        documented in its INSTALL file and in the wrapper issue on the GitHub mirror.
+    """
+    input:
+        "candidates/{subset}.faa",
+    output:
+        "localization/{subset}.wolfpsort.txt",
+    params:
+        install=config["wolfpsort"]["install_dir"],
+        organism=config["wolfpsort"]["organism"],
+    shell:
+        "cd {params.install} && ./bin/runWolfPsortSummary {params.organism} "
+        "< $OLDPWD/{input} > $OLDPWD/{output}"

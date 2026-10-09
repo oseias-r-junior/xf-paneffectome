@@ -1,0 +1,27 @@
+niche_category,species,flag,justification
+patogenos_de_plantas,Ralstonia solanacearum,,Vascular wilt phytopathogen; classic cross-family comparison for xylem/vascular niche
+patogenos_de_plantas,Xanthomonas citri,,Same family (Xanthomonadaceae) as X. fastidiosa; already an outgroup in Comparative_pan_table.with_annotation.xlsx
+patogenos_de_plantas,Xanthomonas albilineans,,Same family; xylem-colonizing phytopathogen; already an outgroup in Comparative_pan_table.with_annotation.xlsx
+patogenos_de_plantas,Pseudomonas syringae DC3000,,Model foliar phytopathogen with well-characterized T3SS effector repertoire
+patogenos_de_plantas,Xanthomonas oryzae,,Same family; vascular/foliar rice phytopathogen
+patogenos_de_plantas,Erwinia amylovora,,Vascular/phloem phytopathogen (fire blight) for cross-family contrast
+patogenos_de_plantas,Agrobacterium tumefaciens,,Well-characterized plant pathogen with a distinct (T4SS-based) virulence strategy
+patogenos_de_plantas,Xanthomonas euvesicatoria,,Same family; foliar phytopathogen
+simbiontes_de_plantas,Rhizobium leguminosarum,,Nitrogen-fixing legume symbiont; mutualistic (not pathogenic) plant-associated niche
+simbiontes_de_plantas,Mesorhizobium opportunistum,,Nitrogen-fixing legume symbiont; mutualistic plant-associated niche
+endofitos_de_plantas,Paraburkholderia phytofirmans,,Well-characterized plant-growth-promoting endophyte
+bacterias_de_solo,Myxococcus xanthus,,Free-living soil bacterium; predatory/social lifestyle, no plant/animal host
+bacterias_de_solo,Caballeronia glathei,,Free-living soil bacterium (Burkholderiaceae)
+bacterias_de_solo,Lysobacter capsici,,Free-living soil bacterium, biocontrol-associated (Xanthomonadaceae relative)
+patogenos_humanos,Bartonella henselae,,Human/animal (zoonotic) pathogen, vector-transmitted (fleas) like X. fastidiosa is (sharpshooters) — useful vector-transmission parallel
+patogenos_humanos,Neisseria meningitidis,,Human-restricted pathogen; distant outgroup for specificity test
+patogenos_humanos,Yersinia enterocolitica,,Human/animal enteric pathogen; distant outgroup
+patogenos_humanos,Stenotrophomonas maltophilia,DUAL_NATURE,"Same family (Xanthomonadaceae); human opportunistic pathogen but also environmentally/soil-associated — borderline between patogenos_humanos and bacterias_de_solo, placed here as the more clinically documented niche; flagged for manual confirmation"
+patogenos_humanos,Haemophilus influenzae,,Human-restricted respiratory pathogen; distant outgroup
+patogenos_humanos,Acinetobacter baumannii,,Human/nosocomial pathogen; distant outgroup
+patogenos_humanos,Yersinia pseudotuberculosis,,Human/animal enteric pathogen; distant outgroup
+bacterias_de_inseto,Bacillus thuringiensis,DUAL_NATURE_THIN_CATEGORY,"Active insect entomopathogen but also soil-dwelling; currently the ONLY bacterias_de_inseto entry in the real IMG list — thin for a category given X. fastidiosa's insect-vector-transmitted lifestyle. Consider adding an insect endosymbiont (e.g. Buchnera aphidicola) before finalizing Figure 4 — flagged for manual decision"
+UNCATEGORIZED,Escherichia coli K-12,NEEDS_DECISION,"Lab reference/model organism, does not fit any of the six manuscript niche categories. Decide: keep as a generic distant/unrelated comparator, or drop from Figure 4"
+UNCATEGORIZED,Xylella fastidiosa Temecula1,NEEDS_DECISION,"Self-species (X. fastidiosa), almost certainly already inside the 103-genome primary pangenome set — including it in a 'conservation ACROSS bacteria' figure risks circularity. Decide: drop from Fig. 4, or keep explicitly labeled as a positive-control/self-comparison row (not counted among the six niche categories)"
+UNCATEGORIZED,Xylella fastidiosa 9a5c,NEEDS_DECISION,"Same self-species circularity concern as Temecula1 above — decide drop vs. explicit positive-control labeling"
+sister_species_control,Xylella taiwanensis PLS229,NEEDS_DECISION,"Closest sister species to X. fastidiosa — a near-relative control, not a distant-niche comparison, so it doesn't cleanly belong in any of the six categories either. NOTE: your IMG list said 'PLS235' — double-check which accession/strain designation is correct (PLS229 is the one already used as an outgroup in Comparative_pan_table.with_annotation.xlsx) before using this row"

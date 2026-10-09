@@ -1,0 +1,37 @@
+# Snakemake profile for Slurm submission.
+#
+#   snakemake --profile profiles/slurm
+#
+# Requires the Slurm executor plugin (Snakemake 8.x moved cluster support out of the core):
+#   micromamba install -c conda-forge -c bioconda snakemake snakemake-executor-plugin-slurm
+#
+# Check `snakemake --version` and the plugin catalog before the first run — these keys have
+# changed between major versions:
+#   https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html
+# On Snakemake 7.x the equivalent is `cluster:` with an sbatch command string.
+#
+# Fill in your account and partition: `sacctmgr show assoc user=$USER` and `sinfo -s`.
+
+executor: slurm
+jobs: 50                  # max concurrent jobs; keep polite on a shared cluster
+latency-wait: 60          # shared filesystems lag; don't declare an output missing too early
+rerun-incomplete: true
+rerun-triggers: mtime     # re-run on changed inputs only, not on edits to rule code
+printshellcmds: true
+use-conda: false          # per-tool environments are activated inside each rule
+
+default-resources:
+  slurm_account: "<your_account>"
+  slurm_partition: "<your_partition>"
+  mem_mb: 8000
+  runtime: 120            # minutes
+
+set-threads:
+  prokka: 4
+  roary: 16
+  iqtree: 16
+  starting_tree: 8
+
+# Scratch filesystems are commonly purged on a rolling window. Copy finished artifacts
+# (trees/, masked/, roary_out/gene_presence_absence.csv, qc/) to durable storage as each stage
+# completes — Snakemake will otherwise cheerfully re-run a multi-hour job whose output vanished.

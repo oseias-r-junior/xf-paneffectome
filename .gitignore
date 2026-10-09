@@ -1,0 +1,50 @@
+# Genomes, annotation and alignments — regenerable, large
+genomes/
+annotation/
+roary_out/
+prokka_out/
+xmfa/
+cfml/
+masked/
+trees/
+qc/
+*.fna
+*.faa
+*.gff
+*.gbk
+*.aln
+*.xmfa
+*.treefile
+*.sif
+
+# Unpublished / third-party data (see data/README.md)
+data/figS1_structural_network/
+data/manual_genomes/
+data/public_datasets/
+
+# Rendered figures (committed selectively, not in bulk)
+figures/
+
+# Snakemake
+.snakemake/
+dag.svg
+
+# Logs
+logs/
+*.out
+*.err
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# R
+.Rhistory
+.RData
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

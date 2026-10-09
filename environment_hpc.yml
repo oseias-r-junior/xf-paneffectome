@@ -1,0 +1,37 @@
+name: xf_hpc
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - prokka>=1.14
+  - roary
+  - clonalframeml
+  - gubbins
+  - iqtree>=2.2
+  - prodigal
+
+# REFERENCE LIST ONLY — do not build this environment as-is.
+#
+# In practice these tools are installed as SEPARATE per-tool environments by
+# scripts/setup_cluster_envs.sh, and Roary is installed as a container rather than a conda
+# package. Two reasons, both encountered in practice:
+#
+#   1. A single environment containing all of the above does not solve in reasonable time.
+#      Separate environments solve in seconds to minutes.
+#   2. The `roary` conda recipe is currently unsatisfiable: roary 3.12/3.13 pin perl 5.26, while
+#      their Perl dependencies (perl-file-temp, perl-env-path, perl-test-output, perl-capture-tiny)
+#      now exist only for perl >= 5.32. The BioContainers image is used instead.
+#
+# This file is kept as a readable statement of which tools the cluster side depends on, and as a
+# starting point should the upstream recipes become solvable again.
+#
+# PLATFORM: linux-64 (x86_64) only. There is no linux-aarch64 build of Roary on Bioconda, and
+# Prokka's perl-bioperl dependency chain does not resolve there either, so ARM64 machines cannot
+# run this stage at all. The local analysis environment (environment.yml) is unaffected.
+#
+# WoLF PSORT is not listed here. Try `micromamba install -c bioconda wolfpsort`; if it does not
+# resolve, clone github.com/fmaguire/WoLFPSort directly, as described in docs/METHODS.md §1.6.
+#
+# Build and run from a scratch filesystem rather than a home directory — Roary's intermediates
+# over ~100 genomes will exceed a typical home quota. Where the cluster provides equivalent
+# modules, `module load <tool>` is faster and avoids duplicating multi-GB environments.

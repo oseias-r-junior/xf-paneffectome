@@ -1,0 +1,94 @@
+# Configuration for workflow/Snakefile.
+# Override any value with --config key=value, or keep parallel copies of this file
+# (config_primary.yaml / config_robustness.yaml) and select one with --configfile.
+#
+# PATHS BELOW ARE PLACEHOLDERS. Set them for your system before the first run.
+
+# ---------------------------------------------------------------------------------------------
+# Dataset selection
+# ---------------------------------------------------------------------------------------------
+# "primary"    -> the 103 curated genomes (data/primary_genome_accessions.txt). The study dataset.
+# "robustness" -> primary plus all remaining public assemblies; supplementary check only.
+dataset: primary
+
+accession_list: ../data/primary_genome_accessions.txt
+
+# Number of genomes a gene must be present in to count as core.
+# MUST match the dataset — 103 for the primary set. The Snakefile asserts this against the
+# accession list and refuses to start if the two disagree.
+expected_nseq: 103
+
+# ---------------------------------------------------------------------------------------------
+# Working directory
+# ---------------------------------------------------------------------------------------------
+# Use a large scratch filesystem, not a home directory: Roary's per-gene alignments and BLAST
+# intermediates over ~100 genomes will exceed a typical home quota and abort the run mid-flight.
+workdir: /path/to/scratch/xf_pangenome
+
+# ---------------------------------------------------------------------------------------------
+# Reference genome for the Prodigal training file
+# ---------------------------------------------------------------------------------------------
+# Training Prokka on a complete, well-annotated reference avoids the gene-call fragmentation that
+# ab initio calling produces on repeat-rich assemblies.
+# Note the accession has NO version suffix: data/primary_genome_accessions.txt stores bare
+# accessions, and five entries are strain names rather than accessions.
+reference_accession: GCF_000007245       # Temecula1
+
+# Trusted proteins for Prokka's --proteins, so products are named rather than left as
+# "hypothetical protein". This improves annotation consistency but does NOT change gene calls, so
+# it does not repair fragmented long genes — that needs pan-genome-level refinement (e.g. Panaroo).
+use_reference_proteins: true
+reference_protein_accessions: [GCF_000007245, GCF_000006725]   # Temecula1, 9a5c
+
+# ---------------------------------------------------------------------------------------------
+# Tool environments (created by scripts/setup_cluster_envs.sh)
+# ---------------------------------------------------------------------------------------------
+# One environment per tool rather than one shared environment — see that script for why.
+mamba_root_prefix: /path/to/micromamba
+envs:
+  prokka: xf_prokka     # prokka + prodigal
+  cfml: xf_cfml         # ClonalFrameML + IQ-TREE
+
+# IQ-TREE binary name inside the cfml environment. The current conda package is IQ-TREE 3.x,
+# whose binaries are `iqtree3` and `iqtree`; there is no `iqtree2`.
+iqtree_bin: iqtree3
+
+# Roary is run from a container: its Bioconda recipe no longer resolves, because roary 3.12/3.13
+# pin perl 5.26 while their Perl dependencies now require perl >= 5.32.
+roary_sif: /path/to/scratch/xf_pangenome/roary_3.13.0.sif
+
+# Filesystem root to bind into the container. Must contain workdir.
+apptainer_bind: /path/to/scratch
+
+# ---------------------------------------------------------------------------------------------
+# Tool parameters — these mirror the manuscript's methodology. Changing them breaks comparability
+# with the reported candidate set, so change them deliberately or not at all.
+# ---------------------------------------------------------------------------------------------
+roary:
+  identity: 80             # -i
+  core_definition: 100     # -cd
+  extra_flags: "-e --mafft -z -s -ap"
+
+clonalframeml:
+  emsim: 100
+  prefix: cfml             # one prefix used by every downstream rule
+
+masking:
+  min_recomb_length: 1000  # conservative regime only
+  min_event_count: 2
+
+iqtree:
+  model: GTR+G
+  bootstrap: 1000
+
+# ---------------------------------------------------------------------------------------------
+# WoLF PSORT — local standalone, not the web server
+# ---------------------------------------------------------------------------------------------
+wolfpsort:
+  # Clone of https://github.com/fmaguire/WoLFPSort, after copying the platform binaries into
+  # ./bin/ as described in its INSTALL file. The distributed binaries are x86_64/i386 only.
+  install_dir: /path/to/scratch/xf_pangenome/tools/WoLFPSort
+  # Organism model. "plant" is correct here: the question is where a bacterial effector would
+  # localise inside the plant host (chloroplast / mitochondria / nucleus). Where the protein sits
+  # in the bacterium itself is a different question, answered by PSORTb.
+  organism: plant

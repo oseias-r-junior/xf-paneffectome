@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite it as below."
+title: "Xylella fastidiosa PanEffectome — computational pipeline"
+abstract: >-
+  Reproducible pipeline for defining a pan-effectome across 103 curated Xylella fastidiosa
+  genomes: recombination-aware pan-genome phylogeny, secretion and host-targeting prediction
+  funnel, cross-species conservation, AlphaFold2/Foldseek structural similarity networks, and
+  selection-pressure analysis.
+type: software
+authors:
+  - family-names: "Feitosa-Junior"
+    given-names: "Oseias R."
+    orcid: "https://orcid.org/0000-0000-0000-0000"   # <- replace with your real ORCID
+repository-code: "https://github.com/oseias-r-junior/xf-paneffectome"
+license: MIT
+keywords:
+  - Xylella fastidiosa
+  - pan-genome
+  - effector prediction
+  - comparative genomics
+  - structural bioinformatics
+  - Snakemake
