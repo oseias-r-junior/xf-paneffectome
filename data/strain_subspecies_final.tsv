@@ -1,0 +1,104 @@
+accession	strain	subspecies	evidence	paper_clade	paper_subspecies	agrees_with_paper	ST	country	host	ncbi_declared
+GCF_007713945	TOS5	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	87	Italy	Polygala myrtifolia	multiplex
+GCF_007713995	TOS14	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	87	Italy	Spartium junceum	multiplex
+GCF_018449095	Ma151	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	87	Italy	Rhamnus alaternus	multiplex
+GCF_007713905	TOS4	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	87	Italy	Prunus dulcis	multiplex
+GCF_004016365	CFBP8078	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	51	USA	Vinca sp	multiplex
+GCF_015475955	Riv5	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	34	USA	Prunus cerasifera	multiplex
+GCF_015475935	Red_Oak_2	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	7	USA	Quercus rubra	multiplex
+GCF_012974145	LM10	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	7	USA	Olea europaea	multiplex
+GCF_012974125	RH1	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	7	USA	Olea europaea	multiplex
+GCF_014856935	XYL1968_18	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	81	Spain	Olea europaea	multiplex
+GCF_012974105	Fillmore	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	81	USA	Olea europaea	multiplex
+GCF_009669335	IVIA6586-2	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	6	Spain	Helicrysum italicum	multiplex
+GCF_009669375	IVIA6731	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	6	Spain	Helicrysum italicum	multiplex
+GCF_004023395	IVIA5901	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	6	Spain	Prunus dulcis	multiplex
+GCF_004023385	ESVL	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	6	Spain	Prunus dulcis	multiplex
+GCF_009669465	IAS-AXF-235T10	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	6	Spain	Prunus dulcis	multiplex
+GCF_009669445	IAS-AXF212H7	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	6	Spain	Prunus dulcis	multiplex
+GCF_009669505	XYL1752	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	81	Spain	Prunus dulcis	multiplex
+GCF_009669515	XF3348	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	81	Spain	Prunus dulcis	multiplex
+GCF_009669455	XYL1981	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	81	Spain	Ficus carica	multiplex
+GCF_009695485	RAAR6_Butte	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	7	USA	Prunus dulcis	multiplex
+CFBP8416	CFBP8416	multiplex	ANCHOR (09c)	II	multiplex	yes	7	France	Polygala myrtifolia	
+Griffin-1	Griffin-1	multiplex	ANCHOR (09c)	II	multiplex	yes	7	USA	Quercus rubra	
+GCF_021459885	Red_Oak_8	multiplex	ANCHOR (09c) + NCBI declared			not in paper				multiplex
+GCF_000019325	M12	multiplex	ANCHOR (09c)	II	multiplex	yes	7	USA	Prunus sp	
+GCF_001971505	CFBP8417	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	6	France	Spartium junceum	multiplex
+Dixon	Dixon	multiplex	ANCHOR (09c)	II	multiplex	yes	6	USA	Prunus sp	
+GCF_009695495	RAAR14_plum327	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	26	Brazil	Prunus domestica	multiplex
+GCF_000428665	ATCC_35871	multiplex	ANCHOR (09c) + NCBI declared	II	multiplex	yes	41	USA	Prunus sp	multiplex
+GCF_021459905	Oak_35874	multiplex	NCBI declared			not in paper				multiplex
+GCF_000732705	Sycamore_Sy-VA	multiplex	CLADE (smallest clade of the subspecies' seeds)	II	multiplex	yes	8	USA	Platanus occidentalis	
+GCF_021459845	LA-Y3C	multiplex	NCBI declared			not in paper				multiplex
+GCF_018069645	AlmaEM3	multiplex	NCBI declared	II	multiplex	yes	42	USA	Vaccinium sp	multiplex
+GCF_001886315	BB01	multiplex	CLADE (smallest clade of the subspecies' seeds)	II	multiplex	yes	42	USA	Vaccinium corymbosum	
+GCF_018069665	BB08-1	multiplex	NCBI declared	II	multiplex	yes	43	USA	Vaccinium sp	multiplex
+GCF_021459825	Riv25	morus	NCBI declared			not in paper				morus
+GCF_021459805	Riv19	morus	NCBI declared			not in paper				morus
+GCF_021459865	Riv11	morus	NCBI declared			not in paper				morus
+GCF_021398655	Riv16	morus	NCBI declared			not in paper				morus
+GCF_000698825	MUL0034	morus	SUPPORTED clade (UFBoot 100, 6 tips, all labelled morus)	I	fastidiosa	NO	30	USA	Morus alba	
+GCF_000567985	Mul-MD	morus	SUPPORTED clade (UFBoot 100, 6 tips, all labelled morus)	I	fastidiosa	NO	29	USA	Morus alba	
+GCF_001469395	CFBP8073	fastidiosa	SUPPORTED clade (UFBoot 99, 33 tips, all labelled fastidiosa)	I	fastidiosa	yes	75	Mexico	Coffea canephora	
+GCF_000219235	EB92_1	fastidiosa	SUPPORTED clade (UFBoot 99, 33 tips, all labelled fastidiosa)	I	fastidiosa	yes	1	USA	Sambucus canadensis	
+GCF_006370215	WM1-1	fastidiosa	CLADE (smallest clade of the subspecies' seeds)	I	fastidiosa	yes	2	USA	Vitis sp	
+GCF_007845705	TPD4	fastidiosa	NCBI declared	I	fastidiosa	yes	2	Taiwan	Vitis vinifera	fastidiosa
+GCF_011801475	ATCC_35879	fastidiosa	CLADE (smallest clade of the subspecies' seeds)	I	fastidiosa	yes	2	USA	Vitis sp	
+GCF_009910885	GV156	fastidiosa	NCBI declared	I	fastidiosa	yes	2	Taiwan	Vitis vinifera	fastidiosa
+GCF_014249995	GV230	fastidiosa	NCBI declared	I	fastidiosa	yes	2	Taiwan	Vitis labrusca	fastidiosa
+GCF_007845655	TPD3	fastidiosa	NCBI declared	I	fastidiosa	yes	2	Taiwan	Vitis vinifera	fastidiosa
+GCF_004016375	CFBP8082	fastidiosa	NCBI declared	I	fastidiosa	yes	2	USA	Ambrosia artenisiifolia	fastidiosa
+GCF_012952095	VB11	fastidiosa	CLADE (smallest clade of the subspecies' seeds)	I	fastidiosa	yes	2	USA	Vitis vinifera	
+GCF_012952085	OK3	fastidiosa	CLADE (smallest clade of the subspecies' seeds)	I	fastidiosa	yes	2	USA	Vitis vinifera	
+GCF_012952075	NOB1	fastidiosa	CLADE (smallest clade of the subspecies' seeds)	I	fastidiosa	yes	2	USA	Vitis rotundifolia	
+GCF_900129695	DSM_10026	fastidiosa	CLADE (smallest clade of the subspecies' seeds)	I	fastidiosa	yes	2	USA	Vitis vinifera	
+GCF_004016315	CFBP7970	fastidiosa	NCBI declared	I	fastidiosa	yes	2	USA	Vitis sp	fastidiosa
+GCF_004016295	CFBP8071	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	USA	Prunus dulcis	fastidiosa
+GCF_009664125	Bakersfield-1	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	USA	Vitis vinifera	fastidiosa
+GCF_004016405	CFBP8351	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	USA	Vitis vinifera	fastidiosa
+GCF_015476035	Bakersfield-8	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	USA	Vitis vinifera	fastidiosa
+GCF_003973705	XYL1732	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	Spain	Vitis sp	fastidiosa
+GCF_003973695	XYL2055	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	Spain	Vitis sp	fastidiosa
+GCF_015475995	Bakersfield-13	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	USA	Vitis vinifera	fastidiosa
+GCF_015475975	Bakersfield-14	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	USA	Vitis vinifera	fastidiosa
+GCF_015476015	Bakersfield-11	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	USA	Vitis vinifera	fastidiosa
+GCF_006370155	TemeculaL	fastidiosa	ANCHOR (09c)	I	fastidiosa	yes	1	USA	Vitis sp	
+GCF_014856795	XYL2107_18	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	Spain	Prunus dulcis	fastidiosa
+GCF_014856785	XYL2153_18	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	Spain	Vitis vinifera	fastidiosa
+GCF_003515915	IVIA5235	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	Spain	Prunus avium	fastidiosa
+GCF_001572105	Stags_Leap	fastidiosa	ANCHOR (09c) + NCBI declared	I	fastidiosa	yes	1	USA	Vitis sp	fastidiosa
+GCF_000019765	M23	fastidiosa	ANCHOR (09c)	I	fastidiosa	yes	1	USA	Prunus sp	
+GCF_021459945	Riv13	fastidiosa	ANCHOR (09c) + NCBI declared			not in paper				fastidiosa
+GCF_006370185	Temecula1Star	fastidiosa	ANCHOR (09c)	I	fastidiosa	yes	1	USA	Vitis sp	
+GCF_000007245	Temecula1	fastidiosa	ANCHOR (09c)	I	fastidiosa	yes	1	USA	Vitis sp	
+GB514	GB514	fastidiosa	ANCHOR (09c)	I	fastidiosa	yes	1	USA	Vitis sp	
+GCF_004016415	CFBP8356	sandyi	NCBI declared	I	fastidiosa	NO	76	Costa-Rica	Coffea arabica	sandyi
+GCF_001417925	CO33	sandyi	SUPPORTED clade (UFBoot 100, 2 tips, all labelled sandyi)	I	fastidiosa	NO	72	Costa-Rica	Coffea sp	
+GCF_021474225	OC8	sandyi	NCBI declared			not in paper				sandyi
+GCF_000698805	Ann-1	sandyi	NCBI declared	I	fastidiosa	NO	5	USA	Nerium sp	sandyi
+GCF_001469345	CFBP8072	pauca	NCBI declared	III	pauca	yes	74	Ecuador	Coffea arabica	pauca
+GCF_006370175	PD7211	pauca	NCBI declared	III	pauca	yes	73	Netherlands	Coffea arabica	pauca
+GCF_001549825	COF0407	pauca	ANCHOR (09c)	III	pauca	yes	53	Costa-Rica	Coffea sp	
+GCF_001549755	OLS0478	pauca	ANCHOR (09c)	III	pauca	yes	53	Costa-Rica	Nerium sp	
+GCF_002954205	Salento-2	pauca	ANCHOR (09c)	III	pauca	yes	53	Italy	Olea europaea	
+GCF_002954185	Salento-1	pauca	ANCHOR (09c)	III	pauca	yes	53	Italy	Olea europaea	
+GCF_002117875	De_Donno	pauca	ANCHOR (09c) + NCBI declared	III	pauca	yes	53	Italy	Olea europaea	pauca
+GCF_006370235	PD7202	pauca	ANCHOR (09c) + NCBI declared	III	pauca	yes	53	Netherlands	Coffea arabica	pauca
+GCF_001549735	OLS0479	pauca	ANCHOR (09c)	III	pauca	yes	53	Costa-Rica	Nerium sp	
+GCF_000811965	CoDiRO	pauca	ANCHOR (09c)	III	pauca	yes	53	Italy	Olea sp	
+GCF_001456315	Hib4	pauca	ANCHOR (09c)	III	pauca	yes	70	Brazil	Hibiscus sp	
+GCF_001549815	COF0324	pauca	ANCHOR (09c)	III	pauca	yes	14	Brazil	Coffea sp	
+GCF_001456295	Pr8x	pauca	ANCHOR (09c)	III	pauca	yes	14	Brazil	Prunus sp	
+GCF_000506905	6c	pauca	ANCHOR (09c)	III	pauca	yes	14	Brazil	Coffea sp	
+GCF_013283695	XRB	pauca	ANCHOR (09c)	III	pauca	yes	11	Brazil	Citrus sp	
+GCF_013283685	B111	pauca	ANCHOR (09c)	III	pauca	yes	11	Brazil	Citrus sinensis	
+GCF_001684415	11399	pauca	ANCHOR (09c) + NCBI declared	III	pauca	yes	11	Brazil	Citrus sinensis	pauca
+GCF_001549765	CVC0251	pauca	ANCHOR (09c)	III	pauca	yes	11	Brazil	Citrus sinensis	
+GCF_001549745	CVC0256	pauca	ANCHOR (09c)	III	pauca	yes	11	Brazil	Citrus sinensis	
+GCF_001456235	J1a12	pauca	ANCHOR (09c)	III	pauca	yes	11	Brazil	Citrus sp	
+GCF_001456275	U24D	pauca	ANCHOR (09c)	III	pauca	yes	13	Brazil	Citrus sinensis	
+GCF_000006725	9a5c	pauca	ANCHOR (09c)	III	pauca	yes	13	Brazil	Citrus sinensis	
+GCF_001456195	3124	pauca	ANCHOR (09c)	III	pauca	yes	16	Brazil	Coffea arabica	
+GCF_000506405	32	pauca	ANCHOR (09c)	III	pauca	yes	16	Brazil	Coffea sp	
+Fb7	Fb7	pauca	ANCHOR (09c)	III	pauca	yes	69	Argentina	Citrus sp	

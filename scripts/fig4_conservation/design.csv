@@ -1,0 +1,39 @@
+species,family_stratum,lineage_unit,plant_pathogen,pair_id,pair_role
+# TEST DESIGN, FIXED ON 2026-10-28 BEFORE THE NEW SPECIES WERE RUN. Do not edit after seeing the results of 04_niche_test.py.
+# family_stratum: Xanthomonadaceae vs other (the confounder found in the first 26-species run).
+# lineage_unit: species of one genus/clade that behave as ONE evolutionary observation (collapsed; call = strongest member).
+# plant_pathogen: Y/N, the contrast tested. Positive/sister controls (Xylella rows) are not listed here and are excluded.
+# pair_id/pair_role: matched pairs of close relatives that differ in niche (sign test); empty = not in a pair.
+Ralstonia solanacearum,other,Ralstonia,Y,,
+Xanthomonas citri,Xanthomonadaceae,Xanthomonas_core,Y,P4,pathogen
+Xanthomonas albilineans,Xanthomonadaceae,Xanthomonas_albilineans,Y,,
+Xanthomonas oryzae,Xanthomonadaceae,Xanthomonas_core,Y,,
+Xanthomonas euvesicatoria,Xanthomonadaceae,Xanthomonas_core,Y,,
+Pseudomonas syringae DC3000,other,Pseudomonas_syringae,Y,P1,pathogen
+Pseudomonas fluorescens,other,Pseudomonas_fluorescens,N,P1,non_pathogen
+Erwinia amylovora,other,Erwinia,Y,,
+Pantoea stewartii,other,Pantoea,Y,,
+Clavibacter michiganensis,other,Clavibacter,Y,,
+Agrobacterium tumefaciens,other,Agrobacterium,Y,P3,pathogen
+Rhizobium leguminosarum,other,Rhizobium,N,P3,non_pathogen
+Mesorhizobium opportunistum,other,Mesorhizobium,N,,
+Burkholderia glumae,other,Burkholderia_glumae,Y,P2,pathogen
+Paraburkholderia phytofirmans,other,Paraburkholderia,N,P2,non_pathogen
+Herbaspirillum seropedicae,other,Herbaspirillum,N,,
+Caballeronia glathei,other,Caballeronia,N,,
+Myxococcus xanthus,other,Myxococcus,N,,
+Lysobacter capsici,Xanthomonadaceae,Lysobacter,N,,
+Lysobacter enzymogenes,Xanthomonadaceae,Lysobacter,N,,
+Pseudoxanthomonas suwonensis,Xanthomonadaceae,Pseudoxanthomonas,N,P4,non_pathogen
+Stenotrophomonas maltophilia,Xanthomonadaceae,Stenotrophomonas_maltophilia,N,,
+Stenotrophomonas rhizophila,Xanthomonadaceae,Stenotrophomonas_rhizophila,N,,
+Bartonella henselae,other,Bartonella,N,,
+Neisseria meningitidis,other,Neisseria,N,,
+Yersinia enterocolitica,other,Yersinia,N,,
+Yersinia pseudotuberculosis,other,Yersinia,N,,
+Haemophilus influenzae,other,Haemophilus,N,,
+Acinetobacter baumannii,other,Acinetobacter,N,,
+Bacillus thuringiensis,other,Bacillus,N,,
+Pseudomonas entomophila,other,Pseudomonas_entomophila,N,,
+Photorhabdus luminescens,other,Photorhabdus,N,,
+Escherichia coli K-12,other,Escherichia,N,,

@@ -1,0 +1,41 @@
+# Snakemake profile for CCAST (NDSU) — Slurm submission.
+#
+#   snakemake --profile profiles/ccast
+#
+# Requires the Slurm executor plugin (Snakemake 8.x moved cluster support out of core):
+#   micromamba install -c conda-forge -c bioconda snakemake snakemake-executor-plugin-slurm
+#
+# VERIFY BEFORE THE FIRST REAL RUN. This is the part of Snakemake most likely to have changed
+# since this file was written: run `snakemake --version`, and check the plugin's current docs at
+# https://snakemake.github.io/snakemake-plugin-catalog/plugins/executor/slurm.html for the exact
+# key names. If you are on Snakemake 7.x instead, the equivalent is `cluster:` with an sbatch
+# command string rather than `executor: slurm`.
+#
+# You also need your CCAST account/partition names. `sacctmgr show assoc user=$USER` and
+# `sinfo -s` will tell you what you are actually allowed to submit to — fill them in below.
+
+executor: slurm
+jobs: 50                  # max concurrent Slurm jobs; keep polite on a shared cluster
+latency-wait: 60          # shared filesystems lag; don't declare an output missing too early
+rerun-incomplete: true
+printshellcmds: true
+use-conda: false          # using `module load` / the xf_hpc env instead
+
+default-resources:
+  slurm_account: "<your_ccast_account>"
+  slurm_partition: "<your_partition>"
+  mem_mb: 8000
+  runtime: 120            # minutes
+
+# Per-rule overrides beyond what the Snakefile already declares.
+set-threads:
+  prokka: 4
+  roary: 16
+  iqtree: 16
+  starting_tree: 8
+
+# NOTE ON SCRATCH: the Snakefile's `workdir:` points at your scratch directory, which is where all
+# of this will land. Scratch on most HPC systems is purged on a rolling window — confirm CCAST's
+# policy, and copy finished artifacts (trees/, masked/, roary_out/gene_presence_absence.csv,
+# qc/) to /mmfs1/projects/thomas.t.baldwin as each stage completes. Snakemake will happily
+# re-run a 12-hour Roary job if its output silently disappears.

@@ -46,22 +46,30 @@ xf-paneffectome/
 ├── workflow/
 │   ├── Snakefile                       # Stage 1 as a reproducible DAG
 │   ├── config.yaml                     # dataset, paths, tool parameters
-│   └── profiles/slurm/config.yaml      # HPC submission profile
+│   └── profiles/ccast/config.yaml      # HPC submission profile
 ├── scripts/
-│   ├── setup_cluster_envs.sh           # one-time tool environments on an HPC cluster
+│   ├── setup_ccast_envs.sh             # one-time tool environments on an HPC cluster
+│   ├── ccast_env.sh, ccast_status.sh   # cluster environment helpers
 │   ├── fig1_pangenome/                 # download → Prokka → Roary → ClonalFrameML → IQ-TREE
 │   ├── fig2_secretome_transcriptome/   # literature cross-referencing + heatmaps
 │   ├── fig3_xyp_infocard/              # per-candidate annotation cards
 │   ├── fig4_conservation/              # cross-species BLASTP / Pfam / TM-align
 │   ├── figS1_structural_clusters/      # TM-score network + community detection
-│   └── table_selection_pressure/       # Tajima's D, dN/dS, McDonald–Kreitman
-├── jobs/run_xf_pangenome.sh            # Slurm submission wrapper
+│   ├── table_selection_pressure/       # Tajima's D, dN/dS, McDonald–Kreitman
+│   ├── predictors/                     # secretion and localisation predictor submissions
+│   ├── supp_tables/                    # supplementary table builders
+│   └── fig5_phenotypes/                # extraction of phenotype figures from notebooks
+├── jobs/                               # Slurm submission scripts, one per stage
 ├── data/
 │   ├── primary_genome_accessions.txt   # the 103-genome curated set
+│   ├── strain_subspecies_final.tsv     # curated subspecies assignment
 │   └── README.md                       # data availability
-├── docs/METHODS.md                     # step-by-step methods
-├── environment.yml                     # local analysis environment
-└── environment_hpc.yml                 # cluster tool reference
+├── docs/
+│   ├── METHODS.md                      # step-by-step methods
+│   └── SOFTWARE_VERSIONS.md            # tool and database versions that actually ran
+├── environment_local.yml               # local analysis environment
+├── environment_hpc.yml                 # cluster tool reference
+└── environment_cloud.yml               # same tool set for a rented VM (standby)
 ```
 
 ## Methods summary
@@ -82,9 +90,14 @@ transmembrane-domain exclusion (DeepTMHMM), subcellular localisation (PSORTb, Wo
 and host-targeting signals (NLStradamus, SeqNLS, TargetP).
 
 **Structural analysis.** AlphaFold2/ParaFold models, Foldseek searches against PDB100 and AFDB,
-pairwise TM-scores, and Louvain community detection over the resulting similarity network.
+pairwise TM-scores, and Louvain community detection over the resulting similarity network. Two
+separate Foldseek runs are involved, at different versions; see
+[`docs/SOFTWARE_VERSIONS.md`](docs/SOFTWARE_VERSIONS.md).
 
-See [`docs/METHODS.md`](docs/METHODS.md) for the step-by-step version.
+See [`docs/METHODS.md`](docs/METHODS.md) for the step-by-step version and
+[`docs/SOFTWARE_VERSIONS.md`](docs/SOFTWARE_VERSIONS.md) for the version of every tool and
+database that actually produced the results — including the ones not yet recovered, which are
+listed as such rather than guessed.
 
 ## Reproducibility design
 
@@ -117,7 +130,7 @@ git clone https://github.com/oseias-r-junior/xf-paneffectome.git
 cd xf-paneffectome
 
 # Local analysis environment (plotting, statistics, table building)
-conda env create -f environment.yml
+conda env create -f environment_local.yml
 conda activate xf-local
 ```
 
@@ -125,7 +138,7 @@ Stage 1 requires tools (Prokka, Roary, ClonalFrameML, IQ-TREE) distributed only 
 they will not install on ARM64 machines. On a cluster, install them with:
 
 ```bash
-bash scripts/setup_cluster_envs.sh     # separate env per tool; Roary via container
+bash scripts/setup_ccast_envs.sh       # separate env per tool; Roary via container
 ```
 
 The split into per-tool environments is not stylistic: a single environment containing all of them
@@ -139,17 +152,18 @@ workarounds.
 cd workflow
 snakemake -n                            # dry run — inspect the plan first
 snakemake --dag | dot -Tsvg > dag.svg   # dependency graph
-snakemake --profile profiles/slurm      # submit to the cluster
+snakemake --profile profiles/ccast      # submit to the cluster
 ```
 
 Set `workdir` and the tool paths in `workflow/config.yaml` before the first run; they are
-environment variables rather than hardcoded paths.
+environment variables rather than hardcoded paths. Jobs write to the cluster's scratch filesystem
+and the results are copied back on completion; nothing runs from a home or project directory.
 
 ## Data availability
 
 Genome assemblies are public (NCBI, see [`data/`](data/README.md)). Analysis outputs and the
-structural dataset will be released with the manuscript. See
-[`data/README.md`](data/README.md) for details.
+structural dataset will be released with the manuscript, as a Zenodo deposit linked from this
+repository. See [`data/README.md`](data/README.md) for details.
 
 ## License
 

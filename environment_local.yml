@@ -25,9 +25,9 @@ dependencies:
       - mkado
 # Notes:
 # - Everything here has native linux-aarch64 (ARM64) builds as of 2026, so this env is safe to
-#   build directly on the an ARM64 laptop under WSL2 (confirmed: `micromamba create`
+#   build directly on the Snapdragon X Elite laptop under WSL2 (confirmed: `micromamba create`
 #   only failed on the Prokka/Roary/ClonalFrameML/Gubbins/IQ-TREE group, not on anything here).
 # - ncbi-datasets-cli and mkado are lightweight enough to run on the laptop even though the
 #   genome data they touch is large; only Prokka/Roary/ClonalFrameML/Gubbins/IQ-TREE need an
-#   x86_64 machine — those run on the cluster via environment_hpc.yml (see docs/METHODS.md §0), with
+#   x86_64 machine — those run on CCAST via environment_hpc.yml (see GUIDE.md §0), with
 #   environment_cloud.yml as a standby.

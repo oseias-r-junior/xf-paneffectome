@@ -21,5 +21,5 @@ the layout logic of the Nature paper you linked, but with your actual sources:
 5. **Box 3 — Output** -> arrow into Panel B (the two heatmaps built by `02_plot_heatmaps.py`)
 
 Keep this panel free of any data (no heatmap cells, no gene names) — just the workflow. See
-`docs/METHODS.md` §2A for the reasoning on why the illustration and the data panel should be visually
+`GUIDE.md` §2A for the reasoning on why the illustration and the data panel should be visually
 and conceptually separate.

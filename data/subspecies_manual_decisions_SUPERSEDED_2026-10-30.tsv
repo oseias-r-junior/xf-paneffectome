@@ -1,0 +1,6 @@
+strain	accession	subspecies	decided_by	date	evidence
+OC8	GCF_021474225	fastidiosa	user	2026-10-30	Not in Uceda-Campos et al. 2022. Sister of Ann-1 in our tree (support 100, branch 0.002); Ann-1 is clade I / ST5 in the paper. NCBI declares sandyi (not used). Host Olea, Irvine CA, 2021 (BioSample SAMN24371056).
+Riv11	GCF_021459865	multiplex	user	2026-10-30	Not in the paper. Group Riv11/16/19/25 (Morus alba, Riverside CA, 2006; NCBI declares morus, not used) forms a clade with Mul-MD and MUL0034 that is sister to clade II in our tree (support 98). User decision: multiplex. NOTE: the paper places Mul-MD and MUL0034 in clade I, so this group is split across I and II in the figure.
+Riv16	GCF_021398655	multiplex	user	2026-10-30	Same as Riv11 (SAMN16582181).
+Riv19	GCF_021459805	multiplex	user	2026-10-30	Same as Riv11 (SAMN24371054).
+Riv25	GCF_021459825	multiplex	user	2026-10-30	Same as Riv11 (SAMN24371055).

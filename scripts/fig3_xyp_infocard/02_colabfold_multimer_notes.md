@@ -1,6 +1,6 @@
 # Optional addition — ColabFold-Multimer host-target hypothesis
 
-Rationale (see docs/METHODS.md §3): a blind effector-vs-whole-proteome interaction screen isn't feasible
+Rationale (see GUIDE.md §3): a blind effector-vs-whole-proteome interaction screen isn't feasible
 in two weeks, but a hypothesis-driven pair is. Since Xyp2/Xyp5 carry NLS/TP motifs:
 
 - NLS-bearing candidate -> pair against *Vitis vinifera* or *Arabidopsis thaliana* **importin-α**

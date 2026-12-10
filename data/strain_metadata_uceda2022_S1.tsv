@@ -1,0 +1,95 @@
+strain	final	accession	country	host	ST
+32	Yes	GCA_000506405	Brazil	Coffea sp	16
+3124	Yes	GCA_001456195	Brazil	Coffea arabica	16
+11399	Yes	GCA_001684415	Brazil	Citrus sinensis	11
+6c	Yes	GCA_000506905	Brazil	Coffea sp	14
+9a5c	Yes	GCA_000006725	Brazil	Citrus sinensis	13
+AlmaEM3	Yes	GCA_018069645	USA	Vaccinium sp	42
+Ann-1	Yes	GCA_000698805	USA	Nerium sp	5
+ATCC 35871	Yes	GCA_000428665	USA	Prunus sp	41
+ATCC 35879	Yes	GCA_011801475	USA	Vitis sp	2
+B111	Yes	GCA_013283685	Brazil	Citrus sinensis	11
+Bakersfield-1	Yes	GCA_009664125	USA	Vitis vinifera	1
+Bakersfield-11	Yes	GCA_015476015	USA	Vitis vinifera	1
+Bakersfield-13	Yes	GCA_015475995	USA	Vitis vinifera	1
+Bakersfield-14	Yes	GCA_015475975	USA	Vitis vinifera	1
+Bakersfield-8	Yes	GCA_015476035	USA	Vitis vinifera	1
+BB01	Yes	GCA_001886315	USA	Vaccinium corymbosum	42
+BB08-1	Yes	GCA_018069665	USA	Vaccinium sp	43
+CFBP7970	Yes	GCA_004016315	USA	Vitis sp	2
+CFBP8071	Yes	GCA_004016295	USA	Prunus dulcis	1
+CFBP8072	Yes	GCA_001469345	Ecuador	Coffea arabica	74
+CFBP8073	Yes	GCA_001469395	Mexico	Coffea canephora	75
+CFBP8078	Yes	GCA_004016365	USA	Vinca sp	51
+CFBP8082	Yes	GCA_004016375	USA	Ambrosia artenisiifolia	2
+CFBP8351	Yes	GCA_004016405	USA	Vitis vinifera	1
+CFBP8356	Yes	GCA_004016415	Costa-Rica	Coffea arabica	76
+CFBP8416	Yes	GCA_001971475	France	Polygala myrtifolia	7
+CFBP8417	Yes	GCA_001971505	France	Spartium junceum	6
+CO33	Yes	GCA_001417925	Costa-Rica	Coffea sp	72
+CoDiRO	Yes	GCA_000811965	Italy	Olea sp	53
+COF0324	Yes	GCA_001549815	Brazil	Coffea sp	14
+COF0407	Yes	GCA_001549825	Costa-Rica	Coffea sp	53
+CVC0251	Yes	GCA_001549765	Brazil	Citrus sinensis	11
+CVC0256	Yes	GCA_001549745	Brazil	Citrus sinensis	11
+De Donno	Yes	GCA_002117875	Italy	Olea europaea	53
+Dixon	Yes	GCA_000166835	USA	Prunus sp	6
+DSM 10026	Yes	GCA_900129695	USA	Vitis vinifera	2
+EB92.1	Yes	GCA_000219235	USA	Sambucus canadensis	1
+ESVL	Yes	GCA_004023385	Spain	Prunus dulcis	6
+Fb7	Yes	GCA_001456335	Argentina	Citrus sp	69
+Fillmore	Yes	GCA_012974105	USA	Olea europaea	81
+GB514	Yes	GCA_000148405	USA	Vitis sp	1
+Griffin-1	Yes	GCA_000466025	USA	Quercus rubra	7
+GV156	Yes	GCA_009910885	Taiwan	Vitis vinifera	2
+GV230	Yes	GCA_014249995	Taiwan	Vitis labrusca	2
+Hib4	Yes	GCA_001456315	Brazil	Hibiscus sp	70
+IAS-AXF-212H7	Yes	GCA_009669445	Spain	Prunus dulcis	6
+IAS-AXF-235T10	Yes	GCA_009669465	Spain	Prunus dulcis	6
+IVIA5235	Yes	GCA_003515915	Spain	Prunus avium	1
+IVIA5901	Yes	GCA_004023395	Spain	Prunus dulcis	6
+IVIA6586-2	Yes	GCA_009669335	Spain	Helicrysum italicum	6
+IVIA6731	Yes	GCA_009669375	Spain	Helicrysum italicum	6
+J1a12	Yes	GCA_001456235	Brazil	Citrus sp	11
+LM10	Yes	GCA_012974145	USA	Olea europaea	7
+M12	Yes	GCA_000019325	USA	Prunus sp	7
+M23	Yes	GCA_000019765	USA	Prunus sp	1
+Ma151	Yes	GCA_018449095	Italy	Rhamnus alaternus	87
+MUL0034	Yes	GCA_000698825	USA	Morus alba	30
+Mul-MD	Yes	GCA_000567985	USA	Morus alba	29
+NOB1	Yes	GCA_012952075	USA	Vitis rotundifolia	2
+OK3	Yes	GCA_012952085	USA	Vitis vinifera	2
+OLS0478	Yes	GCA_001549755	Costa-Rica	Nerium sp	53
+OLS0479	Yes	GCA_001549735	Costa-Rica	Nerium sp	53
+PD7202	Yes	GCA_006370235	Netherlands	Coffea arabica	53
+PD7211	Yes	GCA_006370175	Netherlands	Coffea arabica	73
+Pr8x	Yes	GCA_001456295	Brazil	Prunus sp	14
+RAAR14 plum327	Yes	GCA_009695495	Brazil	Prunus domestica	26
+RAAR6 Butte	Yes	GCA_009695485	USA	Prunus dulcis	7
+Red Oak 2	Yes	GCA_015475935	USA	Quercus rubra	7
+RH1	Yes	GCA_012974125	USA	Olea europaea	7
+Riv5	Yes	GCA_015475955	USA	Prunus cerasifera	34
+Salento-1	Yes	GCA_002954185	Italy	Olea europaea	53
+Salento-2	Yes	GCA_002954205	Italy	Olea europaea	53
+Stag´s Leap	Yes	GCA_001572105	USA	Vitis sp	1
+sycamore Sy-VA	Yes	GCA_000732705	USA	Platanus occidentalis	8
+Temecula1	Yes	GCA_000007245	USA	Vitis sp	1
+Temecula1Star	Yes	GCA_006370185	USA	Vitis sp	1
+TemeculaL	Yes	GCA_006370155	USA	Vitis sp	1
+TOS14	Yes	GCA_007713995	Italy	Spartium junceum	87
+TOS4	Yes	GCA_007713905	Italy	Prunus dulcis	87
+TOS5	Yes	GCA_007713945	Italy	Polygala myrtifolia	87
+TPD3	Yes	GCA_007845655	Taiwan	Vitis vinifera	2
+TPD4	Yes	GCA_007845705	Taiwan	Vitis vinifera	2
+U24D	Yes	GCA_001456275	Brazil	Citrus sinensis	13
+VB11	Yes	GCA_012952095	USA	Vitis vinifera	2
+WM1-1	Yes	GCA_006370215	USA	Vitis sp	2
+XF3348	Yes	GCA_009669515	Spain	Prunus dulcis	81
+XRB	Yes	GCA_013283695	Brazil	Citrus sp	11
+XYL1732	Yes	GCA_003973705	Spain	Vitis sp	1
+XYL1752	Yes	GCA_009669505	Spain	Prunus dulcis	81
+XYL1968/18	Yes	GCA_014856935	Spain	Olea europaea	81
+XYL1981	Yes	GCA_009669455	Spain	Ficus carica	81
+XYL2055	Yes	GCA_003973695	Spain	Vitis sp	1
+XYL2107/18	Yes	GCA_014856795	Spain	Prunus dulcis	1
+XYL2153/18	Yes	GCA_014856785	Spain	Vitis vinifera	1

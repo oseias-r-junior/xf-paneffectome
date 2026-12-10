@@ -1,4 +1,13 @@
-# Genomes, annotation and alignments — regenerable, large
+# ---------------------------------------------------------------------------
+# xf-paneffectome — what stays out of the code repository
+#
+# The repository holds code and small manifests. Heavy intermediates and
+# predicted structures go to the Zenodo deposit instead, which is versioned,
+# citable and has room for them. Keep this file and the Zenodo manifest in
+# step: anything ignored here must be recoverable from the deposit.
+# ---------------------------------------------------------------------------
+
+# Genomes, annotation and alignments — regenerable from the accession list
 genomes/
 annotation/
 roary_out/
@@ -7,7 +16,6 @@ xmfa/
 cfml/
 masked/
 trees/
-qc/
 *.fna
 *.faa
 *.gff
@@ -17,13 +25,52 @@ qc/
 *.treefile
 *.sif
 
-# Unpublished / third-party data (see data/README.md)
+# Analysis outputs — Zenodo, not git. Some single files here exceed 50 MB
+# (results/fig4/foldseek_local/B2I978.tsv is 70 MB).
+results/
+qc/
+pilot_docking/run/
+supplementary_tables/
+
+# Third-party predictor source trees downloaded locally (own licences; do not
+# redistribute): NOD/SNNS, NLStradamus, NucPred, SecretomeP, SignalP, WoLF PSORT
+data/rerun_predictions/
+
+# Predicted structures and structural-network inputs
+data/conservation/af_models/
 data/figS1_structural_network/
+
+# Unpublished / third-party data (see data/README.md)
 data/manual_genomes/
 data/public_datasets/
 
 # Rendered figures (committed selectively, not in bulk)
 figures/
+
+# Manuscript. The draft, its supplementary tables and the coauthor
+# correspondence are not public until the preprint is posted and every author
+# has consented. Nothing from the manuscript folders enters this repository.
+manuscript/
+scripts/manuscript/
+GUIDE.md
+*.docx
+*.doc
+*.xlsx
+*.pptx
+~$*
+
+# BLAST / Prokka / Foldseek database side files
+*.phr
+*.pin
+*.pot
+*.psq
+*.ptf
+*.pto
+*.pjs
+*.pdb
+*.sqn
+*.tbl
+*.domtbl
 
 # Snakemake
 .snakemake/
@@ -33,6 +80,7 @@ dag.svg
 logs/
 *.out
 *.err
+*.log
 
 # Python
 __pycache__/
@@ -44,7 +92,7 @@ __pycache__/
 .Rhistory
 .RData
 
-# OS
+# OS / OneDrive
 .DS_Store
 Thumbs.db
 desktop.ini

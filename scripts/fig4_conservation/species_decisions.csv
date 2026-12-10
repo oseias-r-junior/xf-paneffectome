@@ -1,0 +1,18 @@
+species,use,role,query,accession,niche,note
+Xylella fastidiosa Temecula1,Y,positive_control,Xylella fastidiosa subsp. fastidiosa Temecula1,GCF_000007245,,Self-species: explicit positive control (must hit itself); NOT counted in any niche category
+Xylella fastidiosa 9a5c,Y,positive_control,Xylella fastidiosa 9a5c,GCF_000006725,,Self-species positive control (subsp. pauca)
+Xylella taiwanensis PLS229,Y,sister_species_control,Xylella taiwanensis,,,Sister species. CONFIRM strain: the IMG list said PLS235 and the pan table uses PLS229
+Escherichia coli K-12,Y,distant_comparator,Escherichia coli str. K-12 substr. MG1655,GCF_000005845,,Unrelated model organism; kept as a distant comparator
+Pseudomonas syringae DC3000,Y,,Pseudomonas syringae pv. tomato str. DC3000,GCF_000007805,,
+Stenotrophomonas maltophilia,Y,,Stenotrophomonas maltophilia,,,Dual nature (human opportunist / environmental); kept in patogenos_humanos as in species_list.csv
+Bacillus thuringiensis,Y,,Bacillus thuringiensis,,,Insect-associated species of the original list
+Pseudomonas entomophila,Y,added_2026-10-28,Pseudomonas entomophila,,bacterias_de_inseto,Entomopathogen with a full-size genome
+Photorhabdus luminescens,Y,added_2026-10-28,Photorhabdus luminescens,,bacterias_de_inseto,Insect-associated; reduced-genome endosymbionts (Buchnera and Sulcia) deliberately NOT used because absence would be uninformative
+Pantoea stewartii,Y,added_2026-10-28,Pantoea stewartii subsp. stewartii,,patogenos_de_plantas,Xylem-colonizing plant pathogen transmitted by an insect vector (corn flea beetle); Gammaproteobacteria outside Xanthomonadaceae
+Clavibacter michiganensis,Y,added_2026-10-28,Clavibacter michiganensis,,patogenos_de_plantas,Gram-positive xylem pathogen; independent origin of plant pathogenicity
+Pseudomonas fluorescens,Y,added_2026-10-28,Pseudomonas fluorescens,,bacterias_de_solo,Non-pathogenic relative of P. syringae DC3000 (matched pair); rhizosphere/soil commensal
+Pseudoxanthomonas suwonensis,Y,added_2026-10-28,Pseudoxanthomonas suwonensis,,bacterias_de_solo,Environmental non-pathogen of the same family as Xylella and Xanthomonas; already an outgroup in Comparative_pan_table
+Stenotrophomonas rhizophila,Y,added_2026-10-28,Stenotrophomonas rhizophila,,endofitos_de_plantas,Plant-associated (rhizosphere) Xanthomonadaceae; category is approximate: veto if you prefer another
+Lysobacter enzymogenes,Y,added_2026-10-28,Lysobacter enzymogenes,,bacterias_de_solo,Soil biocontrol Xanthomonadaceae; collapsed with L. capsici in the tests (same genus)
+Herbaspirillum seropedicae,Y,added_2026-10-28,Herbaspirillum seropedicae,,endofitos_de_plantas,Endophyte of grasses (Betaproteobacteria)
+Burkholderia glumae,Y,added_2026-10-28,Burkholderia glumae,,patogenos_de_plantas,Rice pathogen close to the endophyte Paraburkholderia phytofirmans (matched pair)

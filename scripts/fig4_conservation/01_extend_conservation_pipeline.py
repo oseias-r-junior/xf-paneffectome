@@ -59,7 +59,7 @@ def main():
     # 2026-09: species_list.csv now holds the real 26-species IMG/ER list, classified into the
     # manuscript's six actual niche categories (patogenos_de_plantas, simbiontes_de_plantas,
     # endofitos_de_plantas, bacterias_de_solo, patogenos_humanos, bacterias_de_inseto), replacing
-    # the earlier 4-category/12-species placeholder. Rows still needing manual curation are
+    # the earlier 4-category/12-species placeholder. Rows needing Oseias's decision before use are
     # in the `flag` column (DUAL_NATURE, NEEDS_DECISION, etc.) rather than a generic TO_CONFIRM —
     # check those explicitly, since they include real ambiguities (self-species circularity for
     # the two Xylella rows, a thin bacterias_de_inseto category, ambiguous sister-species/lab-
@@ -69,7 +69,7 @@ def main():
     if len(flagged):
         print(flagged[["species", "flag"]].to_string(index=False))
     print("\nNEXT STEPS (manual, one-time setup, not scripted here):")
-    print("  0. Resolve the flagged rows above before running BLAST (drop/keep the")
+    print("  0. Resolve the flagged rows above with Oseias before running BLAST (drop/keep the")
     print("     two self-species Xylella rows and the sister-species row; decide whether to add")
     print("     a 2nd insect-associated species; confirm Stenotrophomonas maltophilia's category).")
     print("  1. Download proteomes for every remaining species in species_list.csv (NCBI datasets")

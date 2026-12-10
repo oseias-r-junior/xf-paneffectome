@@ -7,8 +7,8 @@
 #SBATCH --output=logs/prokka_%A_%a.out
 #SBATCH --error=logs/prokka_%A_%a.err
 #
-# Run on: a Slurm HPC cluster, from your SCRATCH working directory — see docs/METHODS.md §0.
-#   ${PROJECT_DIR}
+# Run on: CCAST (NDSU), from your SCRATCH working directory — see GUIDE.md §0.
+#   /mmfs1/thunder/scratch/o.rodriguesfeitosa/xf_pangenome_2026
 # NOT from $HOME: only ~43 GB free there, Prokka+Roary intermediates will blow past it.
 #
 # Usage: sbatch 02_prokka_array.slurm
@@ -18,10 +18,10 @@
 set -euo pipefail
 mkdir -p logs
 
-export MAMBA_ROOT_PREFIX=${MAMBA_ROOT_PREFIX}
+export MAMBA_ROOT_PREFIX=/mmfs1/thunder/scratch/o.rodriguesfeitosa/micromamba
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(micromamba shell hook --shell bash)"
-micromamba activate xf_prokka || { echo "env xf_prokka missing — run scripts/setup_cluster_envs.sh"; exit 1; }
+micromamba activate xf_prokka || { echo "env xf_prokka missing — run scripts/setup_ccast_envs.sh"; exit 1; }
 
 GENOME_DIR="xf_all_genomes/primary"
 REF_TRAINING="temecula1.trn"   # built once, see below

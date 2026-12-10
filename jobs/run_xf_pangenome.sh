@@ -4,8 +4,8 @@
 #SBATCH --mem=128G
 #SBATCH --partition=compute
 #SBATCH --time=7-00:00:00
-#SBATCH --output=${PROJECT_DIR}/logs/%x_%j.out
-#SBATCH --error=${PROJECT_DIR}/logs/%x_%j.err
+#SBATCH --output=/mmfs1/thunder/scratch/o.rodriguesfeitosa/xf_pangenome_2026/logs/%x_%j.out
+#SBATCH --error=/mmfs1/thunder/scratch/o.rodriguesfeitosa/xf_pangenome_2026/logs/%x_%j.err
 #
 # The project root is xf_pangenome_2026/ itself. Submit with:  sbatch jobs/run_xf_pangenome.sh
 # Nothing below depends on the directory you submit from.
@@ -14,10 +14,10 @@ set -euo pipefail
 
 # Environments live in scratch. Exported explicitly: `source ~/.bashrc` is unreliable in a
 # non-interactive batch shell (most .bashrc files return early), and micromamba needs this prefix.
-export MAMBA_ROOT_PREFIX=${MAMBA_ROOT_PREFIX}
+export MAMBA_ROOT_PREFIX=/mmfs1/thunder/scratch/o.rodriguesfeitosa/micromamba
 export PATH="$HOME/.local/bin:$PATH"
 eval "$(micromamba shell hook --shell bash)"
-micromamba activate ${MAMBA_ROOT_PREFIX}/envs/xf_snake
+micromamba activate /mmfs1/scratch/thunder.scratch/o.rodriguesfeitosa/micromamba/envs/xf_snake
 
 # Slurm runs a COPY of this script from its spool dir, so $0 is useless there; use the submit dir
 # when available, otherwise the script's own location.

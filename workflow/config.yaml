@@ -1,94 +1,99 @@
 # Configuration for workflow/Snakefile.
-# Override any value with --config key=value, or keep parallel copies of this file
-# (config_primary.yaml / config_robustness.yaml) and select one with --configfile.
-#
-# PATHS BELOW ARE PLACEHOLDERS. Set them for your system before the first run.
+# Override any of these on the command line with --config key=value, or keep separate copies of
+# this file (e.g. config_primary.yaml / config_robustness.yaml) and pass --configfile.
 
 # ---------------------------------------------------------------------------------------------
 # Dataset selection
 # ---------------------------------------------------------------------------------------------
-# "primary"    -> the 103 curated genomes (data/primary_genome_accessions.txt). The study dataset.
-# "robustness" -> primary plus all remaining public assemblies; supplementary check only.
+# "primary"    -> the 103 curated genomes (data/primary_genome_accessions.txt). THE dataset.
+# "robustness" -> primary + everything else currently on NCBI. Supplementary only (GUIDE.md §1.6).
 dataset: primary
 
 accession_list: ../data/primary_genome_accessions.txt
 
 # Number of genomes a gene must be present in to count as core.
-# MUST match the dataset — 103 for the primary set. The Snakefile asserts this against the
-# accession list and refuses to start if the two disagree.
+# MUST match the dataset: 103 for the primary set.
+# Never 113 — that was the unrelated Xanthomonas translucens project these scripts came from.
 expected_nseq: 103
 
 # ---------------------------------------------------------------------------------------------
-# Working directory
+# Working directories (GUIDE.md §0 — run from SCRATCH on CCAST, never $HOME)
 # ---------------------------------------------------------------------------------------------
-# Use a large scratch filesystem, not a home directory: Roary's per-gene alignments and BLAST
-# intermediates over ~100 genomes will exceed a typical home quota and abort the run mid-flight.
-workdir: /path/to/scratch/xf_pangenome
+workdir: /mmfs1/thunder/scratch/o.rodriguesfeitosa/xf_pangenome_2026
 
 # ---------------------------------------------------------------------------------------------
-# Reference genome for the Prodigal training file
+# Reference used to build the Prodigal training file (fixes Prokka fragmentation, GUIDE.md §1.3)
 # ---------------------------------------------------------------------------------------------
-# Training Prokka on a complete, well-annotated reference avoids the gene-call fragmentation that
-# ab initio calling produces on repeat-rich assemblies.
-# Note the accession has NO version suffix: data/primary_genome_accessions.txt stores bare
-# accessions, and five entries are strain names rather than accessions.
-reference_accession: GCF_000007245       # Temecula1
+# Temecula1. Note: NO version suffix — data/primary_genome_accessions.txt stores bare accessions
+# (GCF_000007245, not GCF_000007245.1), and 5 entries are strain names rather than accessions
+# (CFBP8416, Dixon, Fb7, GB514, Griffin-1). A `snakemake -n` dry run caught this exact mismatch.
+reference_accession: GCF_000007245
 
-# Trusted proteins for Prokka's --proteins, so products are named rather than left as
-# "hypothetical protein". This improves annotation consistency but does NOT change gene calls, so
-# it does not repair fragmented long genes — that needs pan-genome-level refinement (e.g. Panaroo).
+# Trusted proteins for Prokka's --proteins (names/products come from these instead of
+# "hypothetical protein"). Temecula1 + 9a5c, both also members of the 103 set. NOTE: this improves
+# annotation consistency; it does NOT change gene calls, so it does not repair fragmented long
+# genes. Fragment repair needs a pangenome-level refinement (e.g. Panaroo). Set false to skip.
 use_reference_proteins: true
 reference_protein_accessions: [GCF_000007245, GCF_000006725]   # Temecula1, 9a5c
 
 # ---------------------------------------------------------------------------------------------
-# Tool environments (created by scripts/setup_cluster_envs.sh)
+# Tool environments (built by scripts/setup_ccast_envs.sh). One env per tool; Roary is a container
+# because its Bioconda package is currently unsolvable.
+# Run Snakemake itself from the xf_snake env.
 # ---------------------------------------------------------------------------------------------
-# One environment per tool rather than one shared environment — see that script for why.
-mamba_root_prefix: /path/to/micromamba
+mamba_root_prefix: /mmfs1/thunder/scratch/o.rodriguesfeitosa/micromamba
 envs:
   prokka: xf_prokka     # prokka + prodigal
   cfml: xf_cfml         # ClonalFrameML + IQ-TREE
-
-# IQ-TREE binary name inside the cfml environment. The current conda package is IQ-TREE 3.x,
-# whose binaries are `iqtree3` and `iqtree`; there is no `iqtree2`.
+# IQ-TREE binary inside env xf_cfml. The conda package is IQ-TREE 3.1.4, whose binaries are
+# `iqtree3` and `iqtree` (there is no `iqtree2`).
 iqtree_bin: iqtree3
-
-# Roary is run from a container: its Bioconda recipe no longer resolves, because roary 3.12/3.13
-# pin perl 5.26 while their Perl dependencies now require perl >= 5.32.
-roary_sif: /path/to/scratch/xf_pangenome/roary_3.13.0.sif
-
-# Filesystem root to bind into the container. Must contain workdir.
-apptainer_bind: /path/to/scratch
+roary_sif: /mmfs1/thunder/scratch/o.rodriguesfeitosa/xf_pangenome_2026/roary_3.13.0.sif
 
 # ---------------------------------------------------------------------------------------------
-# Tool parameters — these mirror the manuscript's methodology. Changing them breaks comparability
-# with the reported candidate set, so change them deliberately or not at all.
+# Tool parameters — these mirror the original manuscript's methodology. Changing them breaks
+# comparability with the published 421-candidate result, so change them deliberately or not at all.
 # ---------------------------------------------------------------------------------------------
 roary:
-  identity: 80             # -i
-  core_definition: 100     # -cd
+  identity: 80       # -i
+  core_definition: 100  # -cd
   extra_flags: "-e --mafft -z -s -ap"
 
 clonalframeml:
   emsim: 100
-  prefix: cfml             # one prefix used by every downstream rule
+  prefix: cfml        # ONE prefix everywhere — fixes the old cfml_output/cfml_xmfa mismatch
 
 masking:
-  min_recomb_length: 1000  # conservative regime only
-  min_event_count: 2
+  # Conservative regime only. Thresholds are now derived from THIS dataset's ClonalFrameML output
+  # (75th percentile of event length and of per-site recurrence) rather than inherited constants.
+  # The previous values — min_recomb_length 1000, min_event_count 2 — came from a different
+  # organism's project and had no empirical basis here.
+  length_percentile: 75
+  recurrence_percentile: 75
+  # Uncomment to pin explicit values instead (e.g. to reproduce the earlier run):
+  # min_recomb_length: 1000
+  # min_event_count: 2
 
 iqtree:
-  model: GTR+G
+  # The masked alignments are SNP-ONLY (verified: 0 and 5 constant sites). Without an ascertainment
+  # correction, branch lengths are inflated and topology can be biased. +ASC is the Lewis correction
+  # for "no constant sites". After the run, check the first lines of trees/*.iqtree: the model string
+  # must contain ASC. (Was GTR+G, which treats the SNP matrix as if it were a full alignment.)
+  model: GTR+ASC+G4
   bootstrap: 1000
+  # Fixed so repeated runs return the same tree. IQ-TREE's search is stochastic by default:
+  # two runs on the identical alignment differed by RF = 16, entirely among splits with < 52%
+  # bootstrap support. Report this seed in the Methods.
+  seed: 20261009
 
 # ---------------------------------------------------------------------------------------------
-# WoLF PSORT — local standalone, not the web server
+# WoLF PSORT (local standalone — see GUIDE.md §1.9)
 # ---------------------------------------------------------------------------------------------
 wolfpsort:
-  # Clone of https://github.com/fmaguire/WoLFPSort, after copying the platform binaries into
-  # ./bin/ as described in its INSTALL file. The distributed binaries are x86_64/i386 only.
-  install_dir: /path/to/scratch/xf_pangenome/tools/WoLFPSort
-  # Organism model. "plant" is correct here: the question is where a bacterial effector would
-  # localise inside the plant host (chloroplast / mitochondria / nucleus). Where the protein sits
-  # in the bacterium itself is a different question, answered by PSORTb.
+  # Path to the cloned https://github.com/fmaguire/WoLFPSort installation (after copying the
+  # platform binaries into ./bin/ per its INSTALL file). x86_64 only — CCAST, not the laptop.
+  install_dir: /mmfs1/thunder/scratch/o.rodriguesfeitosa/tools/WoLFPSort
+  # Organism model. "plant" is the right one here: you are predicting where a BACTERIAL effector
+  # would localise inside the PLANT host (chloroplast / mitochondria / nucleus). The bacterium's
+  # own localisation is what PSORTb/PSORTp cover — different question, different tool.
   organism: plant

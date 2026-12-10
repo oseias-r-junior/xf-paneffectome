@@ -1,14 +1,13 @@
 """
 Supplementary Figure S1 — structural similarity network of the 421 effector candidates.
 
-Edge data source: the structural-genomics collaboration dataset
-(structural models, Foldseek search and Louvain community detection by A. Teulet) provides the full
+2026-09 UPDATE: the real edge data has been found. Albin Teulet's collaboration folder
+(`alphafold_collab_albin_teulet_and_sebastian_schornack/04_networking-*.zip`) contains the full
 421 x 421 pairwise TM-score matrix, plus node IDs and Louvain community assignments. The earlier
 version of this script could only draw nodes (the master spreadsheet's `alpha_fold` sheet has
 community labels but no adjacency); it now builds the actual network.
 
-Inputs — NOT distributed in this repository (unpublished collaboration data; see data/README.md
-for availability). Place them in data/figS1_structural_network/ to run this script:
+Inputs (copied into this repo, see data/figS1_structural_network/):
   - TMcomparison_matrix.txt  : 421 x 421 pairwise TM-scores. Header line = 421 gene IDs
                                (same Roary ID convention as the pangenome: GCF_XXXXXXXXX_NNNNN,
                                plus PD#### for Temecula1 loci). 421 data rows follow, no row
@@ -21,11 +20,16 @@ for availability). Place them in data/figS1_structural_network/ to run this scri
   - RMSD_matrix.txt          : same layout as the TM matrix, pairwise RMSD (not used for the
                                figure; kept as an alternative distance metric if a reviewer asks).
 
-Reported by the structural-biology collaboration (A. Teulet): 421 proteins, 17 communities + 346 singletons,
+Per Albin's ReadMe (version 2 of the analysis): 421 proteins, 17 communities + 346 singletons,
 largest community C8 with 21 members. The script asserts these numbers so you notice immediately
 if the matrix and the community table ever fall out of sync.
 
-Run on: any machine (pure Python, no architecture constraints).
+NOTE ON PROVENANCE: the files inside 04_networking carry March 2023 timestamps while the ReadMe
+describes the newer "version 2" run. The community counts (17 + 346 = 363 rows in
+clusters_content.xlsx) match the v2 ReadMe exactly, so these are treated as the v2 results with
+preserved mtimes. Worth one confirmation email to Albin before the figure is final.
+
+Run on: laptop (pure Python, aarch64-safe).
 """
 import numpy as np
 import pandas as pd
@@ -49,7 +53,7 @@ TM_THRESHOLD = 0.5
 #   "max"  -> permissive: either direction is enough
 #   "mean" -> average of the two
 # USE "min". This was determined empirically, not assumed: sweeping thresholds 0.5-0.8 against
-# both collapse rules, only min @ 0.5 reproduces the collaboration's reported topology exactly —
+# both collapse rules, only min @ 0.5 reproduces Albin's reported topology exactly —
 # 346 singletons (his ReadMe: "17 communities + 346 singletons"), 15 connected components with
 # >1 member, largest component 38 nodes, which Louvain then subdivides into the 17 reported
 # communities (largest C8, n=21). max @ 0.5 instead gives 136 singletons and one 277-node
@@ -58,7 +62,7 @@ TM_THRESHOLD = 0.5
 EDGE_CRITERION = "min"
 
 # Highlight the effectors that carry the paper's narrative. Xyp2 = PD0044, Xyp5 = PD1055 (the two
-# priority candidates); PD1905, PD0540, PD1168 complete the set of five.
+# with confirmed mutants); PD1905, PD0540, PD1168 complete the set of five.
 HIGHLIGHT = {"PD0044": "Xyp2", "PD1055": "Xyp5", "PD1905": "Xyp?", "PD0540": "Xyp?", "PD1168": "Xyp?"}
 
 
@@ -88,7 +92,7 @@ def main():
           f"({len(non_singleton)} with >1 member, {len(clusters) - len(non_singleton)} singletons); "
           f"largest = {clusters.iloc[0]['Cluster']} (n={clusters.iloc[0]['Size']})")
 
-    # Sanity check against the reported topology — loud failure is better than a quietly wrong figure.
+    # Sanity check against Albin's ReadMe — loud failure is better than a quietly wrong figure.
     if len(genes) != 421:
         print(f"WARNING: expected 421 proteins, matrix has {len(genes)}")
     if len(non_singleton) != 17:
@@ -121,11 +125,11 @@ def main():
     isolated = [n for n in G.nodes if G.degree(n) == 0]
     components = list(nx.connected_components(G))
     multi = [c for c in components if len(c) > 1]
-    print(f"Isolated nodes: {len(isolated)} (reference topology reports 346 singletons)")
+    print(f"Isolated nodes: {len(isolated)} (Albin's ReadMe reports 346 singletons)")
     print(f"Connected components with >1 member: {len(multi)}, "
           f"largest = {max((len(c) for c in multi), default=0)} nodes")
     if len(isolated) != 346:
-        print("WARNING: singleton count does not match the reference 346 — the edge criterion "
+        print("WARNING: singleton count does not match Albin's reported 346 — the edge criterion "
               "or threshold no longer reproduces the collaboration's network. Re-check before "
               "using this figure.")
 
@@ -164,8 +168,8 @@ def main():
     plt.savefig(OUT_DIR / "figS1_structural_network.svg")
     plt.savefig(OUT_DIR / "figS1_structural_network.png", dpi=300)
     print(f"\nSaved {OUT_DIR}/figS1_structural_network.{{svg,png}}")
-    print("Compare against the collaboration's own rendering of the same network "
-          "(see data/README.md for availability) "
+    print("Compare against Albin's own rendering in "
+          "data/figS1_structural_network/albin_original_plot_fullnetwork_reduced_ClusterColor.svg "
           "— if his looks better for the paper, use his SVG directly and cite the collaboration; "
           "this script exists so the figure is reproducible from the matrix, not to replace it.")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of the cluster tool environments. Run on a login node or in an `srun --pty` session.
+# One-time setup of the CCAST tool environments. Run on a login node or in an `srun --pty` session.
 #
 # WHY SEVERAL SMALL ENVIRONMENTS INSTEAD OF ONE
 # A single environment holding prokka + roary + clonalframeml + gubbins + iqtree + snakemake did not
@@ -10,12 +10,12 @@
 # `micromamba create -c conda-forge -c bioconda roary` is currently UNSATISFIABLE: roary 3.12/3.13
 # pin perl 5.26, but their Perl dependencies (perl-file-temp, perl-env-path, perl-test-output,
 # perl-capture-tiny) only exist for perl >= 5.32. The BioContainers image is the binary Bioconda
-# built when the recipe still resolved. Verified on our Slurm cluster: `roary --version` -> 3.13.0.
+# built when the recipe still resolved. Verified on CCAST: `roary --version` -> 3.13.0.
 #
 # The `Failed to parse field 'noarch' (msgpack ...)` warnings printed by micromamba are harmless.
 set -euo pipefail
 
-SCRATCH=${SCRATCH}
+SCRATCH=/mmfs1/thunder/scratch/o.rodriguesfeitosa
 export MAMBA_ROOT_PREFIX="$SCRATCH/micromamba"       # envs live in scratch, not the small $HOME quota
 export APPTAINER_CACHEDIR="$SCRATCH/apptainer_cache"
 export PATH="$HOME/.local/bin:$PATH"

@@ -4,9 +4,10 @@ from pathlib import Path
 # SETTINGS
 # =========================
 
-# Alternative to 04a: simpler, keeps original FASTA headers instead of remapping locus tags to
-# strain names. Same provenance note as 04a — adapted from an earlier project, so the genome count
-# is a parameter (expected_sequences = 103 for this study) and paths are relative.
+# 2026-09 update: same correction as 04a_build_core_xmfa.py — this script's original
+# /mmfs1/.../thunder.home/... path and expected_sequences=113 belong to the unrelated Xtt
+# (Xanthomonas translucens) CCAST project this pipeline was copied from. Corrected for Xylella:
+# relative path on the cloud VM (GUIDE.md §0), expected_sequences=103 (data/README.md).
 
 input_dir = "roary_out/pan_genome_sequences"
 

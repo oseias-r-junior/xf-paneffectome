@@ -1,0 +1,104 @@
+accession	strain	subspecies	assignment	ncbi_declared
+GCF_007713945	TOS5	multiplex	clade (MRCA)	multiplex
+GCF_007713995	TOS14	multiplex	clade (MRCA)	multiplex
+GCF_018449095	Ma151	multiplex	clade (MRCA)	multiplex
+GCF_007713905	TOS4	multiplex	clade (MRCA)	multiplex
+GCF_004016365	CFBP8078	multiplex	clade (MRCA)	multiplex
+GCF_015475955	Riv5	multiplex	clade (MRCA)	multiplex
+GCF_015475935	Red_Oak_2	multiplex	clade (MRCA)	multiplex
+GCF_012974145	LM10	multiplex	clade (MRCA)	multiplex
+GCF_012974125	RH1	multiplex	clade (MRCA)	multiplex
+GCF_014856935	XYL1968_18	multiplex	clade (MRCA)	multiplex
+GCF_012974105	Fillmore	multiplex	clade (MRCA)	multiplex
+GCF_009669335	IVIA6586-2	multiplex	clade (MRCA)	multiplex
+GCF_009669375	IVIA6731	multiplex	clade (MRCA)	multiplex
+GCF_004023395	IVIA5901	multiplex	clade (MRCA)	multiplex
+GCF_004023385	ESVL	multiplex	clade (MRCA)	multiplex
+GCF_009669465	IAS-AXF-235T10	multiplex	clade (MRCA)	multiplex
+GCF_009669445	IAS-AXF212H7	multiplex	clade (MRCA)	multiplex
+GCF_009669505	XYL1752	multiplex	clade (MRCA)	multiplex
+GCF_009669515	XF3348	multiplex	clade (MRCA)	multiplex
+GCF_009669455	XYL1981	multiplex	clade (MRCA)	multiplex
+GCF_009695485	RAAR6_Butte	multiplex	clade (MRCA)	multiplex
+CFBP8416	CFBP8416	multiplex	clade (MRCA)	
+Griffin-1	Griffin-1	multiplex	anchor	
+GCF_021459885	Red_Oak_8	multiplex	clade (MRCA)	multiplex
+GCF_000019325	M12	multiplex	anchor	
+GCF_001971505	CFBP8417	multiplex	clade (MRCA)	multiplex
+Dixon	Dixon	multiplex	anchor	
+GCF_009695495	RAAR14_plum327	multiplex	clade (MRCA)	multiplex
+GCF_000428665	ATCC_35871	multiplex	anchor	multiplex
+GCF_021459905	Oak_35874	multiplex	extended: anchors + NCBI clade (declared)	multiplex
+GCF_000732705	Sycamore_Sy-VA	multiplex	extended: anchors + NCBI clade (inside clade, no declaration)	
+GCF_021459845	LA-Y3C	multiplex	extended: anchors + NCBI clade (declared)	multiplex
+GCF_018069645	AlmaEM3	multiplex	extended: anchors + NCBI clade (declared)	multiplex
+GCF_001886315	BB01	multiplex	extended: anchors + NCBI clade (inside clade, no declaration)	
+GCF_018069665	BB08-1	multiplex	extended: anchors + NCBI clade (declared)	multiplex
+GCF_021459825	Riv25	morus	extended: anchors + NCBI clade (declared)	morus
+GCF_021459805	Riv19	morus	extended: anchors + NCBI clade (declared)	morus
+GCF_021459865	Riv11	morus	extended: anchors + NCBI clade (declared)	morus
+GCF_021398655	Riv16	morus	extended: anchors + NCBI clade (declared)	morus
+GCF_000698825	MUL0034	unassigned	outside every anchored clade	
+GCF_000567985	Mul-MD	unassigned	outside every anchored clade	
+GCF_001469395	CFBP8073	unassigned	outside every anchored clade	
+GCF_000219235	EB92_1	unassigned	outside every anchored clade	
+GCF_006370215	WM1-1	fastidiosa	extended: anchors + NCBI clade (inside clade, no declaration)	
+GCF_007845705	TPD4	fastidiosa	extended: anchors + NCBI clade (declared)	fastidiosa
+GCF_011801475	ATCC_35879	fastidiosa	extended: anchors + NCBI clade (inside clade, no declaration)	
+GCF_009910885	GV156	fastidiosa	extended: anchors + NCBI clade (declared)	fastidiosa
+GCF_014249995	GV230	fastidiosa	extended: anchors + NCBI clade (declared)	fastidiosa
+GCF_007845655	TPD3	fastidiosa	extended: anchors + NCBI clade (declared)	fastidiosa
+GCF_004016375	CFBP8082	fastidiosa	extended: anchors + NCBI clade (declared)	fastidiosa
+GCF_012952095	VB11	fastidiosa	extended: anchors + NCBI clade (inside clade, no declaration)	
+GCF_012952085	OK3	fastidiosa	extended: anchors + NCBI clade (inside clade, no declaration)	
+GCF_012952075	NOB1	fastidiosa	extended: anchors + NCBI clade (inside clade, no declaration)	
+GCF_900129695	DSM_10026	fastidiosa	extended: anchors + NCBI clade (inside clade, no declaration)	
+GCF_004016315	CFBP7970	fastidiosa	extended: anchors + NCBI clade (declared)	fastidiosa
+GCF_004016295	CFBP8071	fastidiosa	clade (MRCA)	fastidiosa
+GCF_009664125	Bakersfield-1	fastidiosa	clade (MRCA)	fastidiosa
+GCF_004016405	CFBP8351	fastidiosa	clade (MRCA)	fastidiosa
+GCF_015476035	Bakersfield-8	fastidiosa	clade (MRCA)	fastidiosa
+GCF_003973705	XYL1732	fastidiosa	clade (MRCA)	fastidiosa
+GCF_003973695	XYL2055	fastidiosa	clade (MRCA)	fastidiosa
+GCF_015475995	Bakersfield-13	fastidiosa	clade (MRCA)	fastidiosa
+GCF_015475975	Bakersfield-14	fastidiosa	clade (MRCA)	fastidiosa
+GCF_015476015	Bakersfield-11	fastidiosa	clade (MRCA)	fastidiosa
+GCF_006370155	TemeculaL	fastidiosa	clade (MRCA)	
+GCF_014856795	XYL2107_18	fastidiosa	clade (MRCA)	fastidiosa
+GCF_014856785	XYL2153_18	fastidiosa	clade (MRCA)	fastidiosa
+GCF_003515915	IVIA5235	fastidiosa	clade (MRCA)	fastidiosa
+GCF_001572105	Stags_Leap	fastidiosa	clade (MRCA)	fastidiosa
+GCF_000019765	M23	fastidiosa	anchor	
+GCF_021459945	Riv13	fastidiosa	clade (MRCA)	fastidiosa
+GCF_006370185	Temecula1Star	fastidiosa	clade (MRCA)	
+GCF_000007245	Temecula1	fastidiosa	anchor	
+GB514	GB514	fastidiosa	anchor	
+GCF_004016415	CFBP8356	unassigned	outside every anchored clade	sandyi
+GCF_001417925	CO33	unassigned	outside every anchored clade	
+GCF_021474225	OC8	unassigned	outside every anchored clade	sandyi
+GCF_000698805	Ann-1	unassigned	outside every anchored clade	sandyi
+GCF_001469345	CFBP8072	pauca	extended: anchors + NCBI clade (declared)	pauca
+GCF_006370175	PD7211	pauca	extended: anchors + NCBI clade (declared)	pauca
+GCF_001549825	COF0407	pauca	clade (MRCA)	
+GCF_001549755	OLS0478	pauca	clade (MRCA)	
+GCF_002954205	Salento-2	pauca	clade (MRCA)	
+GCF_002954185	Salento-1	pauca	clade (MRCA)	
+GCF_002117875	De_Donno	pauca	anchor	pauca
+GCF_006370235	PD7202	pauca	clade (MRCA)	pauca
+GCF_001549735	OLS0479	pauca	clade (MRCA)	
+GCF_000811965	CoDiRO	pauca	anchor	
+GCF_001456315	Hib4	pauca	clade (MRCA)	
+GCF_001549815	COF0324	pauca	clade (MRCA)	
+GCF_001456295	Pr8x	pauca	clade (MRCA)	
+GCF_000506905	6c	pauca	clade (MRCA)	
+GCF_013283695	XRB	pauca	clade (MRCA)	
+GCF_013283685	B111	pauca	clade (MRCA)	
+GCF_001684415	11399	pauca	clade (MRCA)	pauca
+GCF_001549765	CVC0251	pauca	clade (MRCA)	
+GCF_001549745	CVC0256	pauca	clade (MRCA)	
+GCF_001456235	J1a12	pauca	clade (MRCA)	
+GCF_001456275	U24D	pauca	clade (MRCA)	
+GCF_000006725	9a5c	pauca	anchor	
+GCF_001456195	3124	pauca	clade (MRCA)	
+GCF_000506405	32	pauca	clade (MRCA)	
+Fb7	Fb7	pauca	clade (MRCA)	

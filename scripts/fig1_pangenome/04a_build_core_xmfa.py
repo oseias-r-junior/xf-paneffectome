@@ -5,10 +5,12 @@ import pandas as pd
 # SETTINGS
 # ==========================================
 
-# Adapted from an earlier phylogenomics project with a different genome count. The core-genome
-# threshold is now a parameter (--expected-nseq) rather than a hardcoded constant, and all paths
-# are relative to the working directory. For this study expected_nseq = 103; see
-# data/primary_genome_accessions.txt for the genome set it refers to.
+# 2026-09 update: this script was originally written for an unrelated Xanthomonas translucens
+# ("Xtt") collaboration run on CCAST (NDSU HPC) — the old /mmfs1/.../thunder.home/... paths below
+# and expected_nseq=113 were THAT project's values, not Xylella's. This paper has no institutional
+# tie to NDSU, so it now runs on a rented cloud VM instead (see GUIDE.md §0), with paths relative
+# to that VM's working directory and expected_nseq corrected to 103 (see data/README.md and
+# data/primary_genome_accessions.txt for the confirmed Xylella primary genome set/count).
 
 # Defaults preserve the original standalone behaviour — running `python 04a_build_core_xmfa.py`
 # with no arguments works exactly as before. The optional flags exist so Snakemake (workflow/

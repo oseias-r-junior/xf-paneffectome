@@ -16,6 +16,12 @@ _p = argparse.ArgumentParser(description="Mask ALL ClonalFrameML-inferred recomb
 _p.add_argument("--alignment", default="cfml_xmfa.ML_sequence.fasta")
 _p.add_argument("--recomb", default="cfml_xmfa.importation_status.txt")
 _p.add_argument("--output", default="xmfa_full_masked.aln")
+_p.add_argument("--keep-ids", default=None, help=(
+    "File with one real genome ID per line (e.g. data/primary_genome_accessions.txt). "
+    "STRONGLY RECOMMENDED: ClonalFrameML's ML_sequence.fasta contains reconstructed ANCESTRAL "
+    "sequences for internal tree nodes alongside the real genomes. Without this filter they are "
+    "written to the masked alignment and the downstream tree treats ancestral reconstructions as "
+    "if they were extra taxa."))
 _args = _p.parse_args()
 
 alignment_file = _args.alignment
@@ -28,6 +34,27 @@ output_alignment = _args.output
 # =========================
 
 records = list(SeqIO.parse(alignment_file, "fasta"))
+print(f"Sequences in {alignment_file}: {len(records)}")
+
+# -------------------------
+# Drop reconstructed ancestral (internal-node) sequences
+# -------------------------
+if _args.keep_ids:
+    wanted = {ln.strip() for ln in open(_args.keep_ids) if ln.strip()}
+    kept = [r for r in records if r.id in wanted]
+    dropped = len(records) - len(kept)
+    missing = wanted - {r.id for r in kept}
+    print(f"Keeping {len(kept)} real genomes; dropped {dropped} internal-node sequences.")
+    if missing:
+        raise SystemExit(
+            f"ERROR: {len(missing)} expected genomes are absent from the alignment, e.g. "
+            f"{sorted(missing)[:5]}. Refusing to continue — the IDs in --keep-ids do not match "
+            f"the sequence names ClonalFrameML produced."
+        )
+    records = kept
+else:
+    print("WARNING: --keep-ids not given. If this alignment came from ClonalFrameML, ancestral "
+          "node sequences are still present and will be treated as taxa by the tree builder.")
 
 seq_names = [r.id for r in records]
 seqs = [list(str(r.seq)) for r in records]

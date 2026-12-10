@@ -18,8 +18,8 @@ What it does
      the BLAST best hit in Temecula1 is that same PD####, and lists any disagreement.
   5. Optionally bridges 9a5c -> Temecula1 through gene_dictionary.csv when only 9a5c matches.
 
-Run on the cluster from the project root (BLAST+ comes from the xf_prokka environment):
-    cd ${PROJECT_DIR}
+Run on CCAST from the project root (BLAST+ comes from the xf_prokka environment):
+    cd /mmfs1/thunder/scratch/o.rodriguesfeitosa/xf_pangenome_2026
     micromamba activate xf_snake          # needs biopython + openpyxl
     python scripts/fig2_secretome_transcriptome/03_map_candidates_to_references.py --threads 8
 
@@ -40,7 +40,7 @@ import openpyxl
 from Bio import SeqIO
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DEFAULT_ENV = "${MAMBA_ROOT_PREFIX}/envs/xf_prokka/bin"
+DEFAULT_ENV = "/mmfs1/scratch/thunder.scratch/o.rodriguesfeitosa/micromamba/envs/xf_prokka/bin"
 PD_RE = re.compile(r"PD_?\d{4}")
 XF_RE = re.compile(r"XF_?\d{4}")
 OUTFMT = "6 qseqid sseqid pident length qstart qend qlen sstart send slen evalue bitscore"
@@ -203,6 +203,7 @@ def main():
     refs_faa = os.path.join(a.outdir, "references.faa")
     meta, pseudo = build_references([("Tem", find("GCF_000007245", a.gbff_tem)), ("9a5", find("GCF_000006725", a.gbff_9a5c))], refs_faa)
 
+    tem_old = {m["old_locus"] for m in meta.values() if m["strain"] == "Tem" and m["old_locus"]}
     print("Reading candidates ...")
     cands, seq_col = read_candidates(a.xlsx, a.sheet)
     print(f"  {len(cands)} candidates from sheet '{a.sheet}' (sequence column: {seq_col})")
@@ -264,19 +265,30 @@ def main():
         else:
             best, src = "", "none"
         check = ""
-        if c["sheet_pd"] and t_tem != "-":
+        if c["sheet_pd"] and t_tem in ("A", "B"):
             if m_tem.get("old_locus") == c["sheet_pd"]:
                 check, agree = "agree", agree + 1
+            elif not m_tem.get("old_locus"):
+                check = "hit_has_no_old_locus_tag"      # a PD_RS gene added after 2003: cannot be compared by PD####
             else:
-                check = f"DISAGREE(blast={m_tem.get('old_locus', '?')})"
-                disagree.append((c["id"], c["sheet_pd"], m_tem.get("old_locus", "?")))
+                check = f"DISAGREE(blast={m_tem.get('old_locus')})"
+                disagree.append((c["id"], c["sheet_pd"], m_tem.get("old_locus")))
+        elif c["sheet_pd"] and t_tem == "C":
+            check = "partial_hit_C(review)"
         elif c["sheet_pd"]:
             check = "sheet_pd_but_no_blast_hit"
         # Why can a candidate with a PD#### in the sheet have no BLAST hit? Most likely the gene is a
         # pseudogene in today's RefSeq (or the sequence differs at the N-terminus).
+        # Three-way and EXPLICIT: an earlier version labelled everything that was not a pseudogene as
+        # "has CDS", which hid IDs that no longer exist in the current annotation at all.
         status = ""
         if c["sheet_pd"]:
-            status = "pseudogene_in_current_RefSeq" if c["sheet_pd"] in pseudo else "has_CDS_in_current_RefSeq"
+            if c["sheet_pd"] in pseudo:
+                status = "pseudogene_in_current_RefSeq"
+            elif c["sheet_pd"] in tem_old:
+                status = "has_CDS_in_current_RefSeq"
+            else:
+                status = "PD_id_absent_from_current_RefSeq"   # re-annotated / merged / old_locus_tag dropped
         row += [status, best, src, check]
         rows.append(row)
 

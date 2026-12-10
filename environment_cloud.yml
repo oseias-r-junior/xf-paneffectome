@@ -1,0 +1,26 @@
+name: xf_cloud
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - prokka>=1.14
+  - roary
+  - clonalframeml
+  - gubbins
+  - iqtree>=2.2
+  - prodigal
+# Notes (2026-09, revised again):
+# - FALLBACK ONLY. The primary environment is now `environment_hpc.yml` on CCAST (NDSU), with Tom
+#   Baldwin joining as collaborator/co-author — see GUIDE.md §0. Use this file only if CCAST
+#   access stalls.
+# - Targets linux-64 (x86_64) on a rented cloud VM (Google Cloud Compute Engine, or a Google Colab
+#   CPU runtime). Same tool set as environment_hpc.yml, minus Slurm assumptions: run jobs with
+#   tmux + plain bash loops rather than sbatch.
+# - Do NOT try this on the Snapdragon X Elite laptop (ARM64/aarch64). This is empirically confirmed
+#   broken, not just theoretically risky: a real `micromamba create` attempt on that laptop failed
+#   with `roary =* * does not exist` (no linux-aarch64 build published on Bioconda at all) and an
+#   unsatisfiable perl-bioperl -> perl-bio-tools-run-alignment-tcoffee -> mafft dependency chain for
+#   Prokka. See GUIDE.md §0 for the full error log. Go straight to the cloud VM for these 5 tools.
+# - History: this file was split off from `environment_hpc.yml` during the period when CCAST was
+#   off the table. CCAST is back, so `environment_hpc.yml` is the live one again and this is the
+#   standby. Both are kept; they differ only in their comments and env name.

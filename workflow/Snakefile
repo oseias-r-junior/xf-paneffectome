@@ -4,13 +4,13 @@
 # WHY THIS EXISTS
 # ---------------
 # The hand-run sbatch scripts in scripts/fig1_pangenome/ still work and are still the documented
-# path in docs/METHODS.md §1. This Snakefile is an OPT-IN alternative that adds three things they can't:
+# path in GUIDE.md §1. This Snakefile is an OPT-IN alternative that adds three things they can't:
 #
 #   1. Provenance. Every output declares the exact inputs and command that produced it. When a
 #      reviewer asks "which alignment produced this tree?", the DAG answers it, not your memory.
 #   2. Correct incremental re-runs. Touch one genome and only its branch re-runs. This matters
 #      because you WILL run this pipeline at least twice (primary 103, then the ~570-genome
-#      robustness set in docs/METHODS.md §1.6), and probably more often than that while tuning masking.
+#      robustness set in GUIDE.md §1.6), and probably more often than that while tuning masking.
 #   3. Resumability. A job dies at hour 9 of Roary and `snakemake` picks up where it stopped
 #      instead of you reconstructing which steps had finished.
 #
@@ -27,14 +27,14 @@
 #
 # USAGE
 # -----
-#   export MAMBA_ROOT_PREFIX=${MAMBA_ROOT_PREFIX}
-#   micromamba activate xf_snake     # built by scripts/setup_cluster_envs.sh
+#   export MAMBA_ROOT_PREFIX=/mmfs1/thunder/scratch/o.rodriguesfeitosa/micromamba
+#   micromamba activate xf_snake     # built by scripts/setup_ccast_envs.sh
 #   cd workflow
 #   snakemake -n                      # DRY RUN — always do this first, read the whole plan
 #   snakemake --dag | dot -Tsvg > dag.svg    # picture of the dependency graph (for the paper!)
-#   snakemake --profile profiles/slurm       # real run, submitting each rule to Slurm
+#   snakemake --profile profiles/ccast       # real run, submitting each rule to Slurm
 #
-# Snakemake 8.x moved cluster support into executor plugins; profiles/slurm/config.yaml assumes
+# Snakemake 8.x moved cluster support into executor plugins; profiles/ccast/config.yaml assumes
 # snakemake-executor-plugin-slurm. Check `snakemake --version` and the current plugin docs before
 # the first real run — this part of Snakemake has changed between major versions and will again.
 # =================================================================================================
@@ -51,7 +51,7 @@ SCRIPTS = os.path.join(REPO, "scripts", "fig1_pangenome")
 
 CFML = config["clonalframeml"]["prefix"]
 
-# Per-tool environments (see scripts/setup_cluster_envs.sh). Snakemake itself runs from xf_snake, which
+# Per-tool environments (see scripts/setup_ccast_envs.sh). Snakemake itself runs from xf_snake, which
 # also supplies the plain `python` used by the script rules.
 def mm(env):
     return f"MAMBA_ROOT_PREFIX={config['mamba_root_prefix']} micromamba run -n {config['envs'][env]} "
@@ -61,13 +61,7 @@ def mm(env):
 # -T / --threads-max are the thread flags accepted by both 2.x and 3.x (-nt is the old spelling).
 IQTREE = config.get("iqtree_bin", "iqtree2")
 
-# Roary runs from a container (its conda recipe no longer resolves — see scripts/setup_cluster_envs.sh).
-# `apptainer_bind` must name a filesystem that contains workdir, otherwise the container cannot see
-# the input files. Adjust or drop the `module load` to match your cluster.
-APPTAINER = (
-    "module load apptainer 2>/dev/null; "
-    f"apptainer exec --bind {config['apptainer_bind']} --env LC_ALL=C --env LANG=C "
-)
+APPTAINER ="module load apptainer/1.4.4 2>/dev/null; apptainer exec --bind /mmfs1 --env LC_ALL=C --env LANG=C "
 
 # The genome list is the single source of truth for which samples exist. If this file is wrong,
 # everything downstream is wrong — which is the point: there is now exactly ONE place to be wrong.
@@ -88,6 +82,8 @@ rule all:
     input:
         "trees/core_full_masked.treefile",
         "trees/core_conservative_masked.treefile",
+        "qc/core_full_masked_taxa_check.txt",
+        "qc/core_conservative_masked_taxa_check.txt",
         "qc/core_genome_check.txt",
         "cfml/data_driven_thresholds.xlsx",
 
@@ -169,7 +165,8 @@ rule roary:
         aln=directory("roary_out/pan_genome_sequences"),
         # Declared because `rule starting_tree` consumes it. Roary writes this concatenated core
         # alignment only because of the -e flag; if it is not declared here, Snakemake cannot
-        # connect the two rules and reports it as a missing input with no producing rule.
+        # connect the two rules and reports it as a missing input with no producing rule
+        # (caught by a dry run, 2026-10).
         core_aln="roary_out/core_gene_alignment.aln",
     threads: 16
     resources:
@@ -268,7 +265,9 @@ rule starting_tree:
     threads: 8
     shell:
         # Quick ML tree, no bootstrap — it is only a starting point for CFML, not a result.
-        "mkdir -p xmfa && " + mm("cfml") + IQTREE + " -s {input.aln} -m GTR+G -T {threads} "
+        "mkdir -p xmfa && " + mm("cfml") + IQTREE
+        + f" -seed {config['iqtree'].get('seed', 20261009)}"
+        + " -s {input.aln} -m GTR+G -T {threads} "
         "--prefix xmfa/starting -redo && "
         "cp xmfa/starting.treefile {output}"
 
@@ -305,40 +304,105 @@ rule recombination_distribution:
         "python {params.script} --recomb {input} --output {output}"
 
 
+# ClonalFrameML's ML_sequence.fasta holds reconstructed ANCESTRAL sequences for internal tree
+# nodes alongside the real genomes. They must be dropped before tree building, or IQ-TREE treats
+# ancestral reconstructions as extra taxa. (This is the job maskrc-svg normally does; the masking
+# scripts reused here did not, and the first full run produced 190-tip trees from 103 genomes.)
+ACCESSIONS = os.path.join(REPO, "data", "primary_genome_accessions.txt")
+
+
 rule mask_full:
     input:
         seq=f"cfml/{CFML}.ML_sequence.fasta",
         status=f"cfml/{CFML}.importation_status.txt",
+        keep=ACCESSIONS,
     output:
         "masked/core_full_masked.aln",
     params:
         script=os.path.join(SCRIPTS, "06b_mask_full.py"),
     shell:
-        "python {params.script} --alignment {input.seq} --recomb {input.status} --output {output}"
+        "python {params.script} --alignment {input.seq} --recomb {input.status} "
+        "--keep-ids {input.keep} --output {output}"
 
 
 rule mask_conservative:
     input:
         seq=f"cfml/{CFML}.ML_sequence.fasta",
         status=f"cfml/{CFML}.importation_status.txt",
+        keep=ACCESSIONS,
     output:
-        "masked/core_conservative_masked.aln",
+        aln="masked/core_conservative_masked.aln",
+        thr="qc/masking_thresholds.tsv",
     params:
         script=os.path.join(SCRIPTS, "06c_mask_conservative.py"),
-        minlen=config["masking"]["min_recomb_length"],
-        mincount=config["masking"]["min_event_count"],
+        # Percentiles by default; explicit min_* values in config.yaml override them.
+        thresholds=lambda w: (
+            f"--min-recomb-length {config['masking']['min_recomb_length']} "
+            if "min_recomb_length" in config["masking"] else
+            f"--length-percentile {config['masking']['length_percentile']} "
+        ) + (
+            f"--min-event-count {config['masking']['min_event_count']}"
+            if "min_event_count" in config["masking"] else
+            f"--recurrence-percentile {config['masking']['recurrence_percentile']}"
+        ),
     shell:
-        "python {params.script} --alignment {input.seq} --recomb {input.status} "
-        "--output {output} --min-recomb-length {params.minlen} "
-        "--min-event-count {params.mincount}"
+        "mkdir -p qc && python {params.script} --alignment {input.seq} --recomb {input.status} "
+        "--keep-ids {input.keep} --output {output.aln} --thresholds-out {output.thr} "
+        "{params.thresholds}"
+
+
+rule check_masked_taxa:
+    """Fail loudly if a masked alignment does not contain exactly the expected genomes.
+    Cheap, and it is the check whose absence let 190-tip trees reach the figure stage."""
+    input:
+        aln="masked/{regime}.aln",
+        keep=ACCESSIONS,
+    output:
+        "qc/{regime}_taxa_check.txt",
+    params:
+        n=config["expected_nseq"],
+    run:
+        import sys
+        ids = [ln[1:].split()[0] for ln in open(input.aln) if ln.startswith(">")]
+        wanted = {ln.strip() for ln in open(input.keep) if ln.strip()}
+        extra, missing, dup = set(ids) - wanted, wanted - set(ids), len(ids) - len(set(ids))
+        os.makedirs("qc", exist_ok=True)
+        with open(output[0], "w") as fh:
+            fh.write(f"alignment\t{input.aln}\nsequences\t{len(ids)}\nexpected\t{params.n}\n")
+            fh.write(f"unexpected\t{len(extra)}\nmissing\t{len(missing)}\nduplicates\t{dup}\n")
+            fh.write("status\t" + ("PASS" if not (extra or missing or dup) else "FAIL") + "\n")
+            for e in sorted(extra)[:10]:
+                fh.write(f"unexpected_id\t{e}\n")
+        if extra or missing or dup:
+            sys.exit(
+                f"{input.aln}: {len(ids)} sequences but expected {params.n}. "
+                f"{len(extra)} unexpected (e.g. {sorted(extra)[:3]}), {len(missing)} missing. "
+                "Ancestral node sequences are the usual cause — check --keep-ids."
+            )
 
 
 # -------------------------------------------------------------------------------------------------
 # 4. Trees — both masking regimes, so they can be compared rather than chosen blind
 # -------------------------------------------------------------------------------------------------
-rule iqtree:
+rule drop_invariant_sites:
+    """IQ-TREE refuses +ASC if the SNP alignment still has invariant columns (the conservative one had
+    5; error: "Invalid use of +ASC because of 5 invariant sites"). Strip them first, for BOTH regimes,
+    so the two trees are built from equally clean input. The number dropped goes to the log."""
     input:
         "masked/{regime}.aln",
+    output:
+        "masked/{regime}.snp.aln",
+    params:
+        script=os.path.join(SCRIPTS, "06f_drop_invariant_sites.py"),
+    log:
+        "logs/drop_invariant_{regime}.log",
+    shell:
+        "python {params.script} --input {input} --output {output} 2> {log}"
+
+
+rule iqtree:
+    input:
+        "masked/{regime}.snp.aln",
     output:
         "trees/{regime}.treefile",
     threads: 16
@@ -348,19 +412,28 @@ rule iqtree:
     params:
         model=config["iqtree"]["model"],
         bb=config["iqtree"]["bootstrap"],
+        # Fixed seed. Without it IQ-TREE's search is stochastic and two runs on the SAME alignment
+        # return different topologies among poorly-supported branches — measured here as RF = 16
+        # between two runs of the identical full-masked alignment, with every disagreeing split
+        # below 52% bootstrap. The signal was unchanged; only the noise moved. A pipeline whose
+        # point is reproducibility should not produce a different tree each time it runs.
+        seed=config["iqtree"].get("seed", 20261009),
     shell:
         mm("cfml") + IQTREE + " -s {input} -m {params.model} -bb {params.bb} -T AUTO --threads-max {threads} "
-        "--prefix trees/{wildcards.regime}"
+        # -redo: IQ-TREE aborts (exit 2) when checkpoint/report files of an earlier FINISHED run with
+        # the same prefix are present (trees/*.ckp.gz, *.iqtree, *.log). Snakemake deletes only the
+        # declared .treefile, so every re-run of this rule needs -redo to overwrite the rest.
+        "-seed {params.seed} --prefix trees/{wildcards.regime} -redo"
 
 
 # -------------------------------------------------------------------------------------------------
-# 5. WoLF PSORT — LOCAL, not the web server (docs/METHODS.md §1.9)
+# 5. WoLF PSORT — LOCAL, not the web server (GUIDE.md §1.9)
 # -------------------------------------------------------------------------------------------------
 rule wolfpsort:
     """Runs the standalone WoLF PSORT. No web form, no browser, no mouse simulation.
 
     Two practical notes:
-      - The distributed binaries are x86_64/i386, so this runs on the cluster but NOT on the ARM64
+      - The distributed binaries are x86_64/i386, so this runs on CCAST but NOT on the ARM64
         laptop — same constraint as Prokka/Roary.
       - WoLF PSORT expects to be run from its own install directory, hence the `cd`. That quirk is
         documented in its INSTALL file and in the wrapper issue on the GitHub mirror.
